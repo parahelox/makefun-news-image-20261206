@@ -3,9 +3,9 @@ import { existsSync, mkdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { renderTopAtlasSvg } from "./atlas.mjs";
-import { renderScene } from "./scenes.mjs";
-import { EDITION, LEADS, WIRE_COLUMNS, WIRE_SPOTS } from "./stories.mjs";
+import { renderLightAtlasSvg } from "./atlas.mjs";
+import { renderLeadScene } from "./scenes.mjs";
+import { ALSO_LEFT, ALSO_RIGHT, CARDS, EDITION, LEADS } from "./stories.mjs";
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CHROME_CANDIDATES = [
@@ -25,53 +25,64 @@ function findChrome() {
   throw new Error("Could not locate headless Chromium binary");
 }
 
-function renderLeadCard(story) {
+function renderLead(s) {
   return `
-    <article class="lead-card">
-      <div class="scene-box">${renderScene(story)}</div>
-      <div class="card-copy">
-        <h2 class="card-headline">${story.headline}</h2>
-        <p class="card-summary">${story.summary}</p>
-        <div class="card-src">${story.source}</div>
+    <article class="lead" style="border-top-color:${s.accent};">
+      <div class="lead-art">
+        ${renderLeadScene(s.sceneKey)}
+        <span class="pin" style="background:${s.accent};">${s.id}</span>
+      </div>
+      <div class="lead-body">
+        <div class="meta">
+          <span class="region" style="color:${s.accent};">${s.region}</span>
+          <span class="pill" style="background:${s.accent};">${s.status}</span>
+        </div>
+        <h2 class="lead-h">${s.headline}</h2>
+        <p class="lead-p">${s.summary}</p>
+        <p class="lead-why"><strong>WHY:</strong> ${s.why}</p>
       </div>
     </article>
   `;
 }
 
-function renderWireCol(col) {
-  const items = col.items
-    .map(
-      (item) => `
-      <li class="wire-item">
-        <div class="wire-head">
-          <span class="wire-left">
-            <span class="wire-num" style="background:${col.color};">${item.id}</span>
-            <span class="wire-place" style="color:${col.color};">${item.place}</span>
-            <span class="wire-sep">·</span>
-            <span class="wire-title">${item.title}</span>
-          </span>
-          <span class="wire-date">${item.date}</span>
-        </div>
-        <div class="wire-desc">${item.desc}</div>
-      </li>`,
-    )
-    .join("\n");
-
+function renderCard(c) {
   return `
-    <div class="wire-col">
-      <div class="wire-col-title" style="color:${col.color}; border-bottom-color:${col.color};">${col.title}</div>
-      <ul class="wire-list">${items}</ul>
-    </div>
+    <article class="card" style="border-top-color:${c.accent};">
+      <div class="meta">
+        <span class="card-left">
+          <span class="pin sm" style="background:${c.accent};">${c.id}</span>
+          <span class="region sm" style="color:${c.accent};">${c.region}</span>
+        </span>
+        <span class="pill sm" style="background:${c.accent};">${c.status}</span>
+      </div>
+      <h3 class="card-h">${c.headline}</h3>
+      <p class="card-p">${c.summary}</p>
+      <div class="card-src">${c.source}</div>
+    </article>
   `;
 }
 
+function renderAlso(item) {
+  return `<li><span class="also-num">${item.id}</span><strong>${item.place}</strong> — ${item.text}</li>`;
+}
+
 export function buildHtml() {
+  const kpis = EDITION.kpis
+    .map(
+      (k) => `<div class="kpi"><div class="kpi-v">${k.val}<sup>${k.sup}</sup></div><div class="kpi-l">${k.label}</div></div>`,
+    )
+    .join("\n");
+
+  const timeline = EDITION.timeline
+    .map((x) => `<span><strong>${x.t}</strong> ${x.txt}</span>`)
+    .join('<span class="tl-sep">·</span>');
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=1024, initial-scale=1" />
-<title>The World in One Day — Sunday, 6 December 2026</title>
+<title>The Sunday Dispatch — 6 December 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@500;600;700;800&family=Playfair+Display:wght@800;900&display=swap" rel="stylesheet" />
@@ -81,393 +92,426 @@ export function buildHtml() {
     width: 1024px;
     height: 1024px;
     overflow: hidden;
-    background: #F5F0E3;
-    color: #0E1C2D;
+    background: #FAF7F0;
+    color: #0D1B2A;
     font-family: 'Inter', 'DejaVu Sans', sans-serif;
     -webkit-font-smoothing: antialiased;
   }
   .page {
     width: 1024px;
     height: 1024px;
-    padding: 8px 16px 8px 16px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    background: linear-gradient(180deg, #F7F2E7 0%, #EFE8D8 100%);
+    background: #FAF7F0;
   }
 
-  /* Band 1: Broadsheet Masthead */
-  .masthead {
+  /* Masthead */
+  .mast {
+    background: #0D223A;
+    color: #FFFFFF;
+    padding: 8px 16px 7px 16px;
     display: flex;
-    flex-direction: column;
-    gap: 3px;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid #C69236;
   }
-  .mast-top {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: end;
-    border-top: 3px solid #0C1B2E;
-    padding-top: 4px;
-  }
-  .mast-side {
-    font-family: 'Barlow Condensed', 'DejaVu Sans', sans-serif;
-    font-weight: 800;
-    font-size: 11.2px;
-    letter-spacing: 0.9px;
-    color: #2C4056;
-    padding-bottom: 4px;
-  }
-  .mast-side.right { text-align: right; }
+  .mast-left { display: flex; flex-direction: column; gap: 2px; }
   .mast-title {
     font-family: 'Playfair Display', 'DejaVu Serif', Georgia, serif;
     font-weight: 900;
-    font-size: 38px;
+    font-size: 42px;
     line-height: 0.94;
-    letter-spacing: 0.6px;
-    color: #0A1829;
-    text-align: center;
+    letter-spacing: 0.5px;
+    color: #FFFFFF;
   }
-  .date-ribbon {
-    background: #0C1E33;
-    color: #FFFDF8;
-    height: 25px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    border-top: 1.5px solid #C69236;
-    border-bottom: 1.5px solid #C69236;
+  .mast-sub {
+    font-size: 11.4px;
+    font-weight: 600;
+    color: #D2E1EE;
+  }
+  .date-box {
+    background: #B81F26;
+    border: 1.5px solid #F4C95D;
+    border-radius: 5px;
+    padding: 5px 16px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .date-top {
     font-family: 'Barlow Condensed', 'DejaVu Sans', sans-serif;
     font-weight: 800;
-    font-size: 18px;
-    letter-spacing: 2px;
+    font-size: 15px;
+    letter-spacing: 1.8px;
+    color: #F4C95D;
+    line-height: 1;
   }
-  .diamond { color: #D93038; font-size: 13px; }
+  .date-bot {
+    font-family: 'Barlow Condensed', 'DejaVu Sans', sans-serif;
+    font-weight: 800;
+    font-size: 26px;
+    letter-spacing: 1px;
+    color: #FFFFFF;
+    line-height: 1.05;
+  }
 
-  /* Band 1b: KPI Numbers Strip */
-  .kpi-strip {
+  .teaser {
+    background: #EFE7D3;
+    border-bottom: 1.2px solid #D1C4A8;
+    padding: 4px 16px;
+    font-size: 11.4px;
+    font-weight: 800;
+    color: #132538;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Interior canvas */
+  .body {
+    flex: 1;
+    padding: 6px 16px 7px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 5px;
+  }
+
+  /* KPI Strip */
+  .kpis {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
-    background: #FFFDF8;
-    border: 1.3px solid #0C1E33;
-    border-radius: 3px;
+    background: #FFFFFF;
+    border: 1.2px solid #D4C9B3;
+    border-radius: 4px;
     overflow: hidden;
   }
   .kpi {
-    padding: 3px 7px;
-    border-right: 1px solid #D8CEB8;
+    padding: 4px 8px;
+    border-right: 1px solid #E3DAC6;
   }
   .kpi:last-child { border-right: none; }
-  .kpi-val {
+  .kpi-v {
     font-family: 'Playfair Display', 'DejaVu Serif', serif;
     font-weight: 900;
-    font-size: 18px;
+    font-size: 21px;
     line-height: 1.02;
-    color: #B41F26;
+    color: #A81E24;
   }
-  .kpi-val sup {
+  .kpi-v sup {
     font-family: 'Inter', sans-serif;
     font-size: 8.5px;
     font-weight: 800;
-    color: #0C1E33;
+    color: #132A42;
     margin-left: 2px;
   }
-  .kpi-label {
-    font-size: 9.1px;
-    line-height: 1.15;
-    font-weight: 700;
-    color: #203347;
-    margin-top: 2px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  /* Band 2: Top Panoramic Cartographic Atlas */
-  .atlas-box {
-    width: 992px;
-    height: 166px;
-    border: 1.5px solid #0C1E33;
-    border-radius: 3px;
-    overflow: hidden;
-    background: #081726;
-  }
-  .atlas-box svg { width: 100%; height: 100%; display: block; }
-
-  /* Band 3: 6 Wide Illustrated Lead Cards (2 rows x 3 cols) */
-  .leads-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 324px);
-    gap: 8px 10px;
-  }
-  .lead-card {
-    background: #FFFDF8;
-    border: 1.2px solid #C9BEA6;
-    border-bottom: 2px solid #0E2238;
-    border-radius: 3px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-  }
-  .scene-box {
-    width: 322px;
-    height: 98px;
-    overflow: hidden;
-    background: #0B1B2D;
-    flex-shrink: 0;
-  }
-  .scene-box svg { width: 100%; height: 100%; display: block; }
-  .card-copy {
-    padding: 4px 8px 4px 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    height: 77px;
-  }
-  .card-headline {
-    font-family: 'Playfair Display', 'DejaVu Serif', serif;
-    font-weight: 800;
-    font-size: 16.8px;
-    line-height: 1.12;
-    color: #091524;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    flex-shrink: 0;
-  }
-  .card-summary {
-    font-size: 10.9px;
-    line-height: 1.21;
-    font-weight: 500;
-    color: #1A2B3D;
-    flex-shrink: 0;
-  }
-  .card-src {
-    margin-top: auto;
-    font-family: 'Barlow Condensed', 'DejaVu Sans', sans-serif;
-    font-weight: 700;
+  .kpi-l {
     font-size: 9.4px;
-    letter-spacing: 0.4px;
-    color: #56687A;
+    line-height: 1.16;
+    font-weight: 600;
+    color: #2A3B4D;
+    margin-top: 2px;
   }
 
-  /* Band 4: Dated World Wire (#7-#21) */
-  .wire-section {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
-  .wire-banner {
+  /* UTC Timeline Bar */
+  .tl {
+    background: #10253D;
+    color: #F4EFE3;
+    border-radius: 3px;
+    padding: 3.5px 10px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-top: 2px solid #0C1E33;
-    border-bottom: 1px solid #C8BDA5;
-    padding: 3px 0;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
   }
-  .wire-banner-left {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .wire-pill {
-    background: #0C1E33;
-    color: #FFFDF8;
-    font-family: 'Barlow Condensed', 'DejaVu Sans', sans-serif;
+  .tl-lbl {
+    background: #C69236;
+    color: #0B1929;
+    font-family: 'Barlow Condensed', sans-serif;
     font-weight: 800;
-    font-size: 11.8px;
-    letter-spacing: 0.8px;
-    padding: 2px 8px;
+    font-size: 11px;
+    letter-spacing: 0.7px;
+    padding: 1px 6px;
     border-radius: 2px;
   }
-  .wire-sub {
-    font-family: 'Barlow Condensed', 'DejaVu Sans', sans-serif;
-    font-weight: 800;
-    font-size: 11.8px;
-    letter-spacing: 0.7px;
-    color: #1A2E44;
-  }
-  .wire-beats {
-    font-family: 'Barlow Condensed', 'DejaVu Sans', sans-serif;
-    font-weight: 800;
-    font-size: 10.2px;
-    letter-spacing: 0.8px;
-    color: #546678;
-  }
-  .wire-cols {
+  .tl strong { color: #F4C95D; font-weight: 800; }
+  .tl-sep { color: #6E91B0; }
+
+  /* 3 Hero Lead Cards */
+  .leads {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 11px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
   }
-  .wire-col-title {
-    font-family: 'Barlow Condensed', 'DejaVu Sans', sans-serif;
-    font-weight: 800;
+  .lead {
+    background: #FFFFFF;
+    border: 1.2px solid #D4C9B3;
+    border-top: 3.5px solid;
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .lead-art {
+    position: relative;
+    height: 76px;
+    overflow: hidden;
+    border-bottom: 1px solid #D8CEB8;
+  }
+  .lead-art svg { width: 100%; height: 100%; display: block; }
+  .pin {
+    position: absolute;
+    top: 5px;
+    left: 6px;
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    color: #FFFFFF;
     font-size: 11.5px;
-    letter-spacing: 0.9px;
-    border-bottom: 1.8px solid;
-    padding-bottom: 2px;
-    margin-bottom: 4px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid #FFFFFF;
   }
-  .wire-list {
-    list-style: none;
+  .pin.sm {
+    position: static;
+    width: 17px;
+    height: 17px;
+    font-size: 9.6px;
+    border: none;
+    flex-shrink: 0;
+  }
+  .lead-body {
+    padding: 5px 9px 6px 9px;
     display: flex;
     flex-direction: column;
-    gap: 4.5px;
+    gap: 3px;
+    flex: 1;
   }
-  .wire-item {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-  }
-  .wire-head {
+  .meta {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 4px;
   }
-  .wire-left {
-    display: flex;
-    align-items: center;
-    gap: 3px;
-    min-width: 0;
+  .card-left { display: flex; align-items: center; gap: 4px; }
+  .region {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 0.7px;
   }
-  .wire-num {
-    width: 15px;
-    height: 15px;
-    border-radius: 50%;
+  .region.sm { font-size: 10px; letter-spacing: 0.5px; }
+  .pill {
     color: #FFFFFF;
-    font-size: 8.5px;
+    font-family: 'Barlow Condensed', sans-serif;
     font-weight: 800;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-  .wire-place {
-    font-family: 'Barlow Condensed', 'DejaVu Sans', sans-serif;
-    font-weight: 800;
-    font-size: 10.6px;
-    letter-spacing: 0.4px;
-    flex-shrink: 0;
-  }
-  .wire-sep { color: #8A96A3; font-weight: 800; font-size: 10px; }
-  .wire-title {
-    font-size: 10.4px;
-    font-weight: 800;
-    color: #0D1B2A;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .wire-date {
-    background: #E9E2D1;
-    color: #2C3E50;
-    font-family: 'Barlow Condensed', 'DejaVu Sans', sans-serif;
-    font-weight: 800;
-    font-size: 8.8px;
-    padding: 0.5px 4px;
+    font-size: 9.8px;
+    letter-spacing: 0.6px;
+    padding: 1px 6px;
     border-radius: 2px;
-    flex-shrink: 0;
   }
-  .wire-desc {
-    padding-left: 18px;
-    font-size: 9.7px;
+  .pill.sm { font-size: 8.8px; padding: 0.5px 4.5px; }
+  .lead-h {
+    font-family: 'Playfair Display', 'DejaVu Serif', serif;
+    font-weight: 900;
+    font-size: 16.5px;
+    line-height: 1.1;
+    color: #091524;
+  }
+  .lead-p {
+    font-size: 10.6px;
+    line-height: 1.24;
+    font-weight: 500;
+    color: #1E3043;
+  }
+  .lead-why {
+    margin-top: auto;
+    font-size: 9.8px;
     line-height: 1.18;
-    color: #2A3B4D;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    color: #2B3D50;
   }
+  .lead-why strong { color: #A81E24; font-weight: 800; }
 
-  /* Band 5: Date Check + Provenance Footer */
-  .footer-wrap {
+  /* 8 Pure-Typography High-Contrast White Cards (2 rows x 4 cols) */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .card {
+    background: #FFFFFF;
+    border: 1.2px solid #D4C9B3;
+    border-top: 3.5px solid;
+    border-radius: 4px;
+    padding: 5px 8px 5px 8px;
     display: flex;
     flex-direction: column;
     gap: 3px;
   }
-  .date-check-bar {
-    background: #FDF3EF;
-    border: 1.2px solid #B8252A;
-    border-radius: 2px;
-    padding: 3px 7px;
-    font-size: 9px;
-    line-height: 1.18;
-    color: #2A1C1E;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  .card-h {
+    font-family: 'Playfair Display', 'DejaVu Serif', serif;
+    font-weight: 800;
+    font-size: 14.2px;
+    line-height: 1.1;
+    color: #091524;
   }
-  .date-check-bar strong {
-    color: #A41E24;
-    font-family: 'Barlow Condensed', 'DejaVu Sans', sans-serif;
+  .card-p {
     font-size: 10.2px;
+    line-height: 1.22;
+    font-weight: 500;
+    color: #1E3043;
+  }
+  .card-src {
+    margin-top: auto;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 9.2px;
+    color: #596A7B;
+    letter-spacing: 0.3px;
+  }
+
+  /* Daylight Map Strip */
+  .map-strip {
+    height: 78px;
+    border: 1.2px solid #BAC8D6;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #E6EFF6;
+  }
+  .map-strip svg { width: 100%; height: 100%; display: block; }
+
+  /* Also on Sunday Section */
+  .also-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .also-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .also-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.9px;
+    color: #0D223A;
+    flex-shrink: 0;
+  }
+  .also-rule {
+    flex: 1;
+    height: 1.8px;
+    background: #B81F26;
+  }
+  .also-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .also-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5px;
+  }
+  .also-list li {
+    font-size: 9.7px;
+    line-height: 1.2;
+    color: #1B2C3E;
+  }
+  .also-num {
+    display: inline-block;
+    min-width: 15px;
+    font-weight: 800;
+    color: #0D223A;
+  }
+  .also-list strong { color: #091524; font-weight: 800; }
+
+  /* Date Check & Provenance Footer */
+  .dc {
+    background: #FDF3EF;
+    border: 1.3px solid #B81F26;
+    border-radius: 3px;
+    padding: 3.5px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5px;
+  }
+  .dc-top {
+    font-size: 9.1px;
+    line-height: 1.18;
+    color: #2A1B1D;
+  }
+  .dc-top strong {
+    color: #A81E24;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10.5px;
     letter-spacing: 0.5px;
     margin-right: 4px;
   }
-  .foot-line {
-    border-top: 2px solid #0C1E33;
-    padding-top: 3px;
-    display: flex;
-    justify-content: space-between;
-    font-family: 'Barlow Condensed', 'DejaVu Sans', sans-serif;
-    font-weight: 800;
-    font-size: 10px;
-    letter-spacing: 0.6px;
-    color: #1F3247;
+  .dc-bot {
+    font-size: 8.6px;
+    line-height: 1.15;
+    color: #495A6B;
+    font-weight: 600;
   }
 </style>
 </head>
 <body>
   <main class="page">
-    <header class="masthead">
-      <div class="mast-top">
-        <div class="mast-side">${EDITION.topLeft}</div>
+    <header class="mast">
+      <div class="mast-left">
         <h1 class="mast-title">${EDITION.mastheadTitle}</h1>
-        <div class="mast-side right">${EDITION.topRight}</div>
+        <div class="mast-sub">${EDITION.mastheadSub}</div>
       </div>
-      <div class="date-ribbon">
-        <span class="diamond">◆</span>
-        <span>${EDITION.dateBanner}</span>
-        <span class="diamond">◆</span>
+      <div class="date-box">
+        <div class="date-top">${EDITION.dateTop}</div>
+        <div class="date-bot">${EDITION.dateBottom}</div>
       </div>
     </header>
+    <div class="teaser">${EDITION.bannerTeaser}</div>
 
-    <section class="kpi-strip">
-      ${EDITION.kpis
-        .map(
-          (k) => `<div class="kpi"><div class="kpi-val">${k.val}<sup>${k.sup}</sup></div><div class="kpi-label">${k.label}</div></div>`,
-        )
-        .join("\n")}
-    </section>
+    <div class="body">
+      <section class="kpis">${kpis}</section>
 
-    <section class="atlas-box">
-      ${renderTopAtlasSvg(LEADS, WIRE_SPOTS, EDITION.atlasSummary)}
-    </section>
+      <section class="tl">
+        <span class="tl-lbl">SUNDAY IN UTC</span>
+        ${timeline}
+      </section>
 
-    <section class="leads-grid">
-      ${LEADS.map(renderLeadCard).join("\n")}
-    </section>
+      <section class="leads">
+        ${LEADS.map(renderLead).join("\n")}
+      </section>
 
-    <section class="wire-section">
-      <div class="wire-banner">
-        <div class="wire-banner-left">
-          <span class="wire-pill">${EDITION.wireHeader}</span>
-          <span class="wire-sub">${EDITION.wireSub}</span>
+      <section class="cards">
+        ${CARDS.map(renderCard).join("\n")}
+      </section>
+
+      <section class="map-strip">
+        ${renderLightAtlasSvg([...LEADS, ...CARDS])}
+      </section>
+
+      <section class="also-wrap">
+        <div class="also-head">
+          <span class="also-title">ALSO ON SUNDAY, 6 DECEMBER — 14 MORE VERIFIED STORIES</span>
+          <span class="also-rule"></span>
         </div>
-        <span class="wire-beats">${EDITION.wireBeats}</span>
-      </div>
-      <div class="wire-cols">
-        ${WIRE_COLUMNS.map(renderWireCol).join("\n")}
-      </div>
-    </section>
+        <div class="also-cols">
+          <ul class="also-list">${ALSO_LEFT.map(renderAlso).join("\n")}</ul>
+          <ul class="also-list">${ALSO_RIGHT.map(renderAlso).join("\n")}</ul>
+        </div>
+      </section>
 
-    <footer class="footer-wrap">
-      <div class="date-check-bar"><strong>DATE CHECK — EXCLUDED OTHER DAYS:</strong>${EDITION.dateCheck}</div>
-      <div class="foot-line">
-        <span>${EDITION.footerLeft}</span>
-        <span>${EDITION.footerRight}</span>
-      </div>
-    </footer>
+      <footer class="dc">
+        <div class="dc-top"><strong>DATE CHECK — LEFT OUT (OTHER DAYS' NEWS):</strong>${EDITION.dateCheck}</div>
+        <div class="dc-bot">${EDITION.provenance}</div>
+      </footer>
+    </div>
   </main>
 </body>
 </html>`;
