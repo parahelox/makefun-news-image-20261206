@@ -1,550 +1,711 @@
+// Deterministic 1024x1024 lossless RGB PNG renderer for Edition 7:
+// "Sunday, 6 December 2026" — 26 verified stories, 13 custom-illustrated cards,
+// true-aspect cartographic world map, UTC timeline, KPI strip, and explicit Date Check.
+
+import fs from "node:fs";
+import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, statSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { REGIONS, KPIS, TIMELINE, HEROES, FEATURES, WIRES, EXCLUDED } from "./stories.mjs";
+import { renderCartographicMapSvg } from "./atlas.mjs";
+import { renderHeroScene, renderFeatureScene } from "./scenes.mjs";
 
-import { renderLightAtlasSvg } from "./atlas.mjs";
-import { renderLeadScene } from "./scenes.mjs";
-import { ALSO_LEFT, ALSO_RIGHT, CARDS, EDITION, LEADS } from "./stories.mjs";
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const REPO_DIR = path.resolve(__dirname, "..");
+const OUTPUT_PNG = path.join(REPO_DIR, "entry.png");
+const PREVIEW_300 = path.resolve(REPO_DIR, "..", "preview_300.png");
+const CHROME_BIN =
+  process.env.CHROME_BIN ||
+  "/home/kasim/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome";
 
-const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const CHROME_CANDIDATES = [
-  process.env.CHROME_PATH,
-  "/home/kasim/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome",
-  "/home/kasim/.cache/ms-playwright/chromium-1228/chrome-linux64/chrome",
-  "/usr/bin/chromium",
-  "/usr/bin/google-chrome",
-].filter(Boolean);
-
-function findChrome() {
-  for (const candidate of CHROME_CANDIDATES) {
-    if (existsSync(candidate)) {
-      return candidate;
-    }
-  }
-  throw new Error("Could not locate headless Chromium binary");
+function esc(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
-function renderLead(s) {
-  return `
-    <article class="lead" style="border-top-color:${s.accent};">
-      <div class="lead-art">
-        ${renderLeadScene(s.sceneKey)}
-        <span class="pin" style="background:${s.accent};">${s.id}</span>
-      </div>
-      <div class="lead-body">
-        <div class="meta">
-          <span class="region" style="color:${s.accent};">${s.region}</span>
-          <span class="pill" style="background:${s.accent};">${s.status}</span>
+function buildHtml() {
+  const regionChips = REGIONS.map(
+    (r) => `<span class="reg-chip" style="background:${r.bg};">${esc(r.label)}</span>`,
+  ).join("");
+
+  const kpiCells = KPIS.map(
+    (k) => `
+      <div class="kpi-cell">
+        <div class="kpi-num">${esc(k.num)}<sup>${esc(k.ref)}</sup></div>
+        <div class="kpi-txt">${esc(k.text)}</div>
+      </div>`,
+  ).join("");
+
+  const timelineItems = TIMELINE.map(
+    (item) =>
+      `<span class="tl-item"><strong class="tl-t">${esc(item.t)}</strong> ${esc(item.d)}</span>`,
+  ).join('<span class="tl-sep">·</span>');
+
+  const heroCards = HEROES.map(
+    (h) => `
+      <article class="hero-card" style="border-top-color:${h.accent};">
+        <div class="hero-art">
+          ${renderHeroScene(h.key)}
+          <span class="num-pin hero-pin" style="background:${h.accent};">${h.id}</span>
+          <div class="art-ribbon" style="background:${h.accent};">${esc(h.banner)}</div>
         </div>
-        <h2 class="lead-h">${s.headline}</h2>
-        <p class="lead-p">${s.summary}</p>
-        <p class="lead-why"><strong>WHY:</strong> ${s.why}</p>
-      </div>
-    </article>
-  `;
-}
+        <div class="hero-body">
+          <div class="meta-row">
+            <span class="region-lbl" style="color:${h.accent};">${esc(h.region)}</span>
+            <span class="ep-pill" style="background:${h.badgeBg};">${esc(h.badge)}</span>
+          </div>
+          <h2 class="hero-hl">${esc(h.headline)}</h2>
+          <p class="hero-p">${esc(h.body)}</p>
+          <p class="hero-why"><strong>WHY IT MATTERS:</strong> ${esc(h.why)}</p>
+          <div class="card-src">${esc(h.source)}</div>
+        </div>
+      </article>`,
+  ).join("");
 
-function renderCard(c) {
-  return `
-    <article class="card" style="border-top-color:${c.accent};">
-      <div class="meta">
-        <span class="card-left">
-          <span class="pin sm" style="background:${c.accent};">${c.id}</span>
-          <span class="region sm" style="color:${c.accent};">${c.region}</span>
-        </span>
-        <span class="pill sm" style="background:${c.accent};">${c.status}</span>
-      </div>
-      <h3 class="card-h">${c.headline}</h3>
-      <p class="card-p">${c.summary}</p>
-      <div class="card-src">${c.source}</div>
-    </article>
-  `;
-}
+  const makeFeatureRow = (items) =>
+    items
+      .map(
+        (f) => `
+      <article class="feat-card" style="border-top-color:${f.accent};">
+        <div class="feat-art">
+          ${renderFeatureScene(f.key)}
+          <span class="num-pin feat-pin" style="background:${f.accent};">${f.id}</span>
+        </div>
+        <div class="feat-body">
+          <div class="meta-row">
+            <span class="feat-reg" style="color:${f.accent};">${esc(f.region)}</span>
+            <span class="ep-pill sm-pill" style="background:${f.badgeBg};">${esc(f.badge)}</span>
+          </div>
+          <h3 class="feat-hl">${esc(f.headline)}</h3>
+          <p class="feat-p">${esc(f.body)}</p>
+          <div class="card-src">${esc(f.source)}</div>
+        </div>
+      </article>`,
+      )
+      .join("");
 
-function renderAlso(item) {
-  return `<li><span class="also-num">${item.id}</span><strong>${item.place}</strong> — ${item.text}</li>`;
-}
-
-export function buildHtml() {
-  const kpis = EDITION.kpis
+  const leftWires = WIRES.slice(0, 7)
     .map(
-      (k) => `<div class="kpi"><div class="kpi-v">${k.val}<sup>${k.sup}</sup></div><div class="kpi-l">${k.label}</div></div>`,
+      (w) =>
+        `<div class="wire-item"><strong class="w-num">${w.id}</strong> <strong class="w-tag">${esc(w.tag)}</strong> — ${esc(w.text)}</div>`,
     )
-    .join("\n");
+    .join("");
 
-  const timeline = EDITION.timeline
-    .map((x) => `<span><strong>${x.t}</strong> ${x.txt}</span>`)
-    .join('<span class="tl-sep">·</span>');
+  const rightWires = WIRES.slice(7)
+    .map(
+      (w) =>
+        `<div class="wire-item"><strong class="w-num">${w.id}</strong> <strong class="w-tag">${esc(w.tag)}</strong> — ${esc(w.text)}</div>`,
+    )
+    .join("");
 
-  return `<!DOCTYPE html>
+  const mapSvg = renderCartographicMapSvg(HEROES, FEATURES, WIRES);
+  const excludedStr = EXCLUDED.map(esc).join(" · ");
+
+  return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=1024, initial-scale=1" />
-<title>The Sunday Dispatch — 6 December 2026</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@500;600;700;800&family=Playfair+Display:wght@800;900&display=swap" rel="stylesheet" />
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     width: 1024px;
     height: 1024px;
     overflow: hidden;
-    background: #FAF7F0;
-    color: #0D1B2A;
-    font-family: 'Inter', 'DejaVu Sans', sans-serif;
+    background: #F6F1E7;
+    color: #151E29;
+    font-family: 'Inter', 'Liberation Sans', 'DejaVu Sans', sans-serif;
     -webkit-font-smoothing: antialiased;
   }
+
   .page {
     width: 1024px;
     height: 1024px;
     display: flex;
     flex-direction: column;
-    background: #FAF7F0;
+    overflow: hidden;
   }
 
-  /* Masthead */
-  .mast {
-    background: #0D223A;
+  /* MASTHEAD */
+  .masthead {
+    background: #0D1E35;
     color: #FFFFFF;
-    padding: 8px 16px 7px 16px;
+    padding: 8px 14px 7px;
+    border-bottom: 3px solid #C98B2B;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 3px solid #C69236;
-  }
-  .mast-left { display: flex; flex-direction: column; gap: 2px; }
-  .mast-title {
-    font-family: 'Playfair Display', 'DejaVu Serif', Georgia, serif;
-    font-weight: 900;
-    font-size: 42px;
-    line-height: 0.94;
-    letter-spacing: 0.5px;
-    color: #FFFFFF;
-  }
-  .mast-sub {
-    font-size: 11.4px;
-    font-weight: 600;
-    color: #D2E1EE;
-  }
-  .date-box {
-    background: #B81F26;
-    border: 1.5px solid #F4C95D;
-    border-radius: 5px;
-    padding: 5px 16px;
-    text-align: center;
+    gap: 12px;
     flex-shrink: 0;
   }
-  .date-top {
-    font-family: 'Barlow Condensed', 'DejaVu Sans', sans-serif;
+  .mast-left { min-width: 0; flex: 1; }
+  .mast-kicker {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 8.6px;
     font-weight: 800;
-    font-size: 15px;
-    letter-spacing: 1.8px;
-    color: #F4C95D;
-    line-height: 1;
+    letter-spacing: 1.1px;
+    color: #EBC36F;
+    margin-bottom: 1px;
   }
-  .date-bot {
-    font-family: 'Barlow Condensed', 'DejaVu Sans', sans-serif;
-    font-weight: 800;
-    font-size: 26px;
-    letter-spacing: 1px;
+  .mast-title {
+    font-family: 'Georgia', 'Liberation Serif', 'DejaVu Serif', serif;
+    font-size: 35px;
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.4px;
     color: #FFFFFF;
-    line-height: 1.05;
   }
-
-  .teaser {
-    background: #EFE7D3;
-    border-bottom: 1.2px solid #D1C4A8;
-    padding: 4px 16px;
-    font-size: 11.4px;
-    font-weight: 800;
-    color: #132538;
-    text-align: center;
+  .mast-deck {
+    font-size: 10.6px;
+    font-weight: 600;
+    color: #D9E5F4;
+    margin-top: 3px;
     white-space: nowrap;
     overflow: hidden;
-    text-overflow: ellipsis;
+  }
+  .date-seal {
+    width: 214px;
+    flex-shrink: 0;
+    background: #B82126;
+    border: 1.5px solid #F4C95D;
+    border-radius: 5px;
+    padding: 6px 9px;
+    color: #FFFFFF;
+  }
+  .seal-top {
+    font-family: 'Barlow Condensed', 'Liberation Sans Narrow', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.9px;
+    color: #FFE49E;
+    margin-bottom: 2px;
+  }
+  .seal-txt {
+    font-size: 8.8px;
+    line-height: 1.24;
+    color: #FFFDF8;
+    font-weight: 500;
   }
 
-  /* Interior canvas */
-  .body {
+  /* CONTENT BODY */
+  .content {
     flex: 1;
-    padding: 6px 16px 7px 16px;
+    padding: 5px 12px 6px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     gap: 5px;
+    min-height: 0;
   }
 
-  /* KPI Strip */
-  .kpis {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    background: #FFFFFF;
-    border: 1.2px solid #D4C9B3;
-    border-radius: 4px;
-    overflow: hidden;
-  }
-  .kpi {
-    padding: 4px 8px;
-    border-right: 1px solid #E3DAC6;
-  }
-  .kpi:last-child { border-right: none; }
-  .kpi-v {
-    font-family: 'Playfair Display', 'DejaVu Serif', serif;
-    font-weight: 900;
-    font-size: 21px;
-    line-height: 1.02;
-    color: #A81E24;
-  }
-  .kpi-v sup {
-    font-family: 'Inter', sans-serif;
-    font-size: 8.5px;
-    font-weight: 800;
-    color: #132A42;
-    margin-left: 2px;
-  }
-  .kpi-l {
-    font-size: 9.4px;
-    line-height: 1.16;
-    font-weight: 600;
-    color: #2A3B4D;
-    margin-top: 2px;
-  }
-
-  /* UTC Timeline Bar */
-  .tl {
-    background: #10253D;
-    color: #F4EFE3;
-    border-radius: 3px;
-    padding: 3.5px 10px;
+  /* REGION BAR + KPI BAR */
+  .reg-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 10px;
-    font-weight: 600;
-    white-space: nowrap;
+    gap: 6px;
+    flex-shrink: 0;
   }
-  .tl-lbl {
-    background: #C69236;
-    color: #0B1929;
-    font-family: 'Barlow Condensed', sans-serif;
+  .reg-left {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .reg-lbl {
+    font-size: 8.3px;
     font-weight: 800;
-    font-size: 11px;
-    letter-spacing: 0.7px;
-    padding: 1px 6px;
-    border-radius: 2px;
+    letter-spacing: 0.6px;
+    color: #465363;
   }
-  .tl strong { color: #F4C95D; font-weight: 800; }
-  .tl-sep { color: #6E91B0; }
+  .reg-chip {
+    font-size: 8px;
+    font-weight: 800;
+    color: #FFFFFF;
+    padding: 2px 6px;
+    border-radius: 3px;
+    letter-spacing: 0.4px;
+  }
+  .reg-right {
+    font-size: 8.4px;
+    font-weight: 700;
+    color: #364557;
+  }
 
-  /* 3 Hero Lead Cards */
-  .leads {
+  .kpi-strip {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-  }
-  .lead {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     background: #FFFFFF;
-    border: 1.2px solid #D4C9B3;
-    border-top: 3.5px solid;
+    border: 1px solid #D5CBB9;
     border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .kpi-cell {
+    padding: 4px 7px;
+    border-right: 1px solid #E5DDD0;
+    min-width: 0;
+  }
+  .kpi-cell:last-child { border-right: none; }
+  .kpi-num {
+    font-family: 'Georgia', 'Liberation Serif', serif;
+    font-size: 16.5px;
+    font-weight: 700;
+    color: #B82126;
+    line-height: 1.04;
+  }
+  .kpi-num sup {
+    font-family: 'Inter', sans-serif;
+    font-size: 7.5px;
+    font-weight: 800;
+    color: #164A7A;
+    margin-left: 1.5px;
+  }
+  .kpi-txt {
+    font-size: 7.7px;
+    line-height: 1.18;
+    color: #394655;
+    margin-top: 1.5px;
+  }
+
+  /* UTC TIMELINE */
+  .utc-bar {
+    background: #13263E;
+    color: #EDF3FA;
+    border-radius: 3px;
+    padding: 3.5px 9px;
+    font-size: 7.9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .utc-tag {
+    background: #C98B2B;
+    color: #0D1E35;
+    font-weight: 900;
+    font-size: 7.8px;
+    padding: 1px 5px;
+    border-radius: 2px;
+    letter-spacing: 0.4px;
+    flex-shrink: 0;
+  }
+  .tl-t { color: #F5CE73; font-weight: 800; }
+  .tl-sep { color: #6E87A3; margin: 0 1px; }
+
+  /* HERO ROW (3 cards) */
+  .hero-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .hero-card {
+    background: #FFFFFF;
+    border: 1px solid #D3C9B6;
+    border-top: 3px solid #B82126;
+    border-radius: 5px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
+    height: 220px;
   }
-  .lead-art {
+  .hero-art {
     position: relative;
-    height: 76px;
+    height: 86px;
+    flex-shrink: 0;
     overflow: hidden;
-    border-bottom: 1px solid #D8CEB8;
+    background: #1B2D44;
   }
-  .lead-art svg { width: 100%; height: 100%; display: block; }
-  .pin {
+  .hero-art svg { display: block; width: 100%; height: 86px; }
+  .art-ribbon {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 15px;
+    line-height: 15px;
+    text-align: center;
+    font-family: 'Barlow Condensed', 'Liberation Sans Narrow', sans-serif;
+    font-size: 8.8px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    color: #FFFFFF;
+  }
+  .num-pin {
     position: absolute;
     top: 5px;
     left: 6px;
-    width: 21px;
-    height: 21px;
     border-radius: 50%;
     color: #FFFFFF;
-    font-size: 11.5px;
-    font-weight: 800;
-    display: inline-flex;
+    font-weight: 900;
+    display: flex;
     align-items: center;
     justify-content: center;
     border: 1.5px solid #FFFFFF;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.35);
   }
-  .pin.sm {
-    position: static;
-    width: 17px;
-    height: 17px;
-    font-size: 9.6px;
-    border: none;
-    flex-shrink: 0;
-  }
-  .lead-body {
-    padding: 5px 9px 6px 9px;
+  .hero-pin { width: 19px; height: 19px; font-size: 10px; }
+  .feat-pin { width: 16px; height: 16px; font-size: 8.6px; top: 4px; left: 4px; }
+
+  .hero-body {
+    flex: 1;
+    padding: 6px 8px 5px;
     display: flex;
     flex-direction: column;
-    gap: 3px;
-    flex: 1;
+    min-height: 0;
   }
-  .meta {
+  .meta-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 4px;
-  }
-  .card-left { display: flex; align-items: center; gap: 4px; }
-  .region {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 800;
-    font-size: 11px;
-    letter-spacing: 0.7px;
-  }
-  .region.sm { font-size: 10px; letter-spacing: 0.5px; }
-  .pill {
-    color: #FFFFFF;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 800;
-    font-size: 9.8px;
-    letter-spacing: 0.6px;
-    padding: 1px 6px;
-    border-radius: 2px;
-  }
-  .pill.sm { font-size: 8.8px; padding: 0.5px 4.5px; }
-  .lead-h {
-    font-family: 'Playfair Display', 'DejaVu Serif', serif;
-    font-weight: 900;
-    font-size: 16.5px;
-    line-height: 1.1;
-    color: #091524;
-  }
-  .lead-p {
-    font-size: 10.6px;
-    line-height: 1.24;
-    font-weight: 500;
-    color: #1E3043;
-  }
-  .lead-why {
-    margin-top: auto;
-    font-size: 9.8px;
-    line-height: 1.18;
-    color: #2B3D50;
-  }
-  .lead-why strong { color: #A81E24; font-weight: 800; }
-
-  /* 8 Pure-Typography High-Contrast White Cards (2 rows x 4 cols) */
-  .cards {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .card {
-    background: #FFFFFF;
-    border: 1.2px solid #D4C9B3;
-    border-top: 3.5px solid;
-    border-radius: 4px;
-    padding: 5px 8px 5px 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-  .card-h {
-    font-family: 'Playfair Display', 'DejaVu Serif', serif;
-    font-weight: 800;
-    font-size: 14.2px;
-    line-height: 1.1;
-    color: #091524;
-  }
-  .card-p {
-    font-size: 10.2px;
-    line-height: 1.22;
-    font-weight: 500;
-    color: #1E3043;
-  }
-  .card-src {
-    margin-top: auto;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 700;
-    font-size: 9.2px;
-    color: #596A7B;
-    letter-spacing: 0.3px;
-  }
-
-  /* Daylight Map Strip */
-  .map-strip {
-    height: 78px;
-    border: 1.2px solid #BAC8D6;
-    border-radius: 4px;
-    overflow: hidden;
-    background: #E6EFF6;
-  }
-  .map-strip svg { width: 100%; height: 100%; display: block; }
-
-  /* Also on Sunday Section */
-  .also-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .also-head {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .also-title {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 800;
-    font-size: 13px;
-    letter-spacing: 0.9px;
-    color: #0D223A;
+    margin-bottom: 2.5px;
     flex-shrink: 0;
   }
-  .also-rule {
-    flex: 1;
-    height: 1.8px;
-    background: #B81F26;
+  .region-lbl {
+    font-size: 7.6px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
   }
-  .also-cols {
+  .ep-pill {
+    color: #FFFFFF;
+    font-size: 6.9px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    padding: 1.2px 4.5px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .sm-pill { font-size: 6.3px; padding: 1px 3.8px; }
+  .hero-hl {
+    font-family: 'Georgia', 'Liberation Serif', serif;
+    font-size: 13.8px;
+    font-weight: 700;
+    line-height: 1.16;
+    color: #0F1A26;
+    margin-bottom: 3.5px;
+    flex-shrink: 0;
+  }
+  .hero-p {
+    font-size: 8.9px;
+    line-height: 1.28;
+    color: #273442;
+    margin-bottom: 3.5px;
+  }
+  .hero-why {
+    font-size: 8.2px;
+    line-height: 1.23;
+    color: #46322C;
+    background: #FBF5EC;
+    border-left: 2.5px solid #B82126;
+    padding: 2.5px 5px;
+    margin-top: auto;
+  }
+  .hero-why strong { color: #9E1B20; }
+  .card-src {
+    font-size: 7.2px;
+    font-weight: 700;
+    color: #677483;
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+
+  /* FEATURE ROWS (2 rows x 5 cards) */
+  .feat-row {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 7px;
+    flex-shrink: 0;
+  }
+  .feat-card {
+    background: #FFFFFF;
+    border: 1px solid #D3C9B6;
+    border-top: 2.5px solid #164A7A;
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 155px;
+  }
+  .feat-art {
+    position: relative;
+    height: 54px;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .feat-art svg { display: block; width: 100%; height: 54px; }
+  .feat-body {
+    flex: 1;
+    padding: 4.5px 6px 4px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .feat-reg {
+    font-size: 6.7px;
+    font-weight: 900;
+    letter-spacing: 0.35px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .feat-hl {
+    font-family: 'Georgia', 'Liberation Serif', serif;
+    font-size: 11.4px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #0F1A26;
+    margin-bottom: 3px;
+    flex-shrink: 0;
+  }
+  .feat-p {
+    font-size: 8.2px;
+    line-height: 1.24;
+    color: #2B3846;
+    flex: 1;
+  }
+
+  /* LOWER SPLIT: TRUE-ASPECT MAP + 13 WIRE STORIES */
+  .lower-split {
+    display: grid;
+    grid-template-columns: 344px minmax(0, 1fr);
+    gap: 8px;
+    flex: 1;
+    min-height: 0;
+  }
+  .map-panel, .wire-panel {
+    background: #FFFFFF;
+    border: 1px solid #D3C9B6;
+    border-radius: 5px;
+    padding: 5px 6px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .panel-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1.5px solid #13263E;
+    padding-bottom: 2.5px;
+    margin-bottom: 4px;
+    flex-shrink: 0;
+  }
+  .panel-title {
+    font-family: 'Barlow Condensed', 'Liberation Sans Narrow', sans-serif;
+    font-size: 10.2px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    color: #0D1E35;
+  }
+  .panel-sub {
+    font-size: 7.4px;
+    font-weight: 700;
+    color: #5C6B7A;
+  }
+  .map-wrap {
+    flex: 1;
+    border: 1px solid #C6D5E2;
+    border-radius: 3px;
+    overflow: hidden;
+    background: #DFEAF3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .map-wrap svg { display: block; width: 100%; height: 100%; }
+  .map-legend {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 7.2px;
+    font-weight: 700;
+    color: #465363;
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+  .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 3px; vertical-align: -0.5px; }
+
+  .wire-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+    gap: 8px;
+    flex: 1;
+    min-height: 0;
   }
-  .also-list {
-    list-style: none;
+  .wire-col {
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
     gap: 2.5px;
+    min-width: 0;
   }
-  .also-list li {
-    font-size: 9.7px;
-    line-height: 1.2;
-    color: #1B2C3E;
+  .wire-item {
+    font-size: 8.35px;
+    line-height: 1.24;
+    color: #1F2C3A;
   }
-  .also-num {
-    display: inline-block;
-    min-width: 15px;
-    font-weight: 800;
-    color: #0D223A;
-  }
-  .also-list strong { color: #091524; font-weight: 800; }
+  .w-num { color: #B82126; font-weight: 900; }
+  .w-tag { color: #0D223D; font-weight: 800; }
 
-  /* Date Check & Provenance Footer */
-  .dc {
-    background: #FDF3EF;
-    border: 1.3px solid #B81F26;
-    border-radius: 3px;
-    padding: 3.5px 8px;
+  /* FOOTER: DATE CHECK + EPISTEMIC KEY */
+  .date-check {
+    background: #FFFDF9;
+    border: 1.5px solid #B82126;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 7.9px;
+    line-height: 1.28;
+    color: #2A2522;
+    flex-shrink: 0;
+  }
+  .dc-lbl {
+    color: #B82126;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+  }
+  .foot-key {
+    font-size: 7.3px;
+    line-height: 1.25;
+    color: #4A5665;
     display: flex;
-    flex-direction: column;
-    gap: 1.5px;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+    padding: 0 2px;
   }
-  .dc-top {
-    font-size: 9.1px;
-    line-height: 1.18;
-    color: #2A1B1D;
-  }
-  .dc-top strong {
-    color: #A81E24;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 10.5px;
-    letter-spacing: 0.5px;
-    margin-right: 4px;
-  }
-  .dc-bot {
-    font-size: 8.6px;
-    line-height: 1.15;
-    color: #495A6B;
-    font-weight: 600;
-  }
+  .foot-key strong { color: #152538; }
 </style>
 </head>
 <body>
-  <main class="page">
-    <header class="mast">
+  <div class="page">
+    <header class="masthead">
       <div class="mast-left">
-        <h1 class="mast-title">${EDITION.mastheadTitle}</h1>
-        <div class="mast-sub">${EDITION.mastheadSub}</div>
+        <div class="mast-kicker">
+          <span>THE WORLD IN ONE DAY · SUNDAY EDITION</span>
+          <span>26 VERIFIED STORIES · ALL 6 INHABITED CONTINENTS · 12 FIELDS</span>
+        </div>
+        <h1 class="mast-title">Sunday, 6 December 2026</h1>
+        <div class="mast-deck">Hormuz tankers &amp; Riyadh drone intercept · Gambia counts marbles · Wall Street opens 23/5 · Gaza floods &amp; F1 finale</div>
       </div>
-      <div class="date-box">
-        <div class="date-top">${EDITION.dateTop}</div>
-        <div class="date-bot">${EDITION.dateBottom}</div>
+      <div class="date-seal">
+        <div class="seal-top">DATE CHECK · SUN 6 DEC</div>
+        <div class="seal-txt">Every story broke, unfolded live, was confirmed, or runs on Sunday 6 December 2026 (any time zone). Earlier-day events excluded below.</div>
       </div>
     </header>
-    <div class="teaser">${EDITION.bannerTeaser}</div>
 
-    <div class="body">
-      <section class="kpis">${kpis}</section>
-
-      <section class="tl">
-        <span class="tl-lbl">SUNDAY IN UTC</span>
-        ${timeline}
-      </section>
-
-      <section class="leads">
-        ${LEADS.map(renderLead).join("\n")}
-      </section>
-
-      <section class="cards">
-        ${CARDS.map(renderCard).join("\n")}
-      </section>
-
-      <section class="map-strip">
-        ${renderLightAtlasSvg([...LEADS, ...CARDS])}
-      </section>
-
-      <section class="also-wrap">
-        <div class="also-head">
-          <span class="also-title">ALSO ON SUNDAY, 6 DECEMBER — 14 MORE VERIFIED STORIES</span>
-          <span class="also-rule"></span>
+    <main class="content">
+      <div class="reg-bar">
+        <div class="reg-left">
+          <span class="reg-lbl">COVERAGE:</span>
+          ${regionChips}
         </div>
-        <div class="also-cols">
-          <ul class="also-list">${ALSO_LEFT.map(renderAlso).join("\n")}</ul>
-          <ul class="also-list">${ALSO_RIGHT.map(renderAlso).join("\n")}</ul>
+        <div class="reg-right">THE DAY IN NUMBERS — Superscripts match story cards below</div>
+      </div>
+
+      <section class="kpi-strip">${kpiCells}</section>
+
+      <section class="utc-bar">
+        <span class="utc-tag">SUNDAY IN UTC</span>
+        ${timelineItems}
+      </section>
+
+      <section class="hero-row">${heroCards}</section>
+
+      <section class="feat-row">${makeFeatureRow(FEATURES.slice(0, 5))}</section>
+
+      <section class="feat-row">${makeFeatureRow(FEATURES.slice(5, 10))}</section>
+
+      <section class="lower-split">
+        <div class="map-panel">
+          <div class="panel-hdr">
+            <span class="panel-title" style="white-space:nowrap;">WHERE SUNDAY HAPPENED (PINS 1–13)</span>
+            <span class="panel-sub" style="white-space:nowrap;">6 CONTINENTS</span>
+          </div>
+          <div class="map-wrap">${mapSvg}</div>
+          <div class="map-legend">
+            <span><i class="dot" style="background:#B82126;"></i>1–3 Lead</span>
+            <span><i class="dot" style="background:#132A46;"></i>4–13 Illustrated</span>
+            <span><i class="dot" style="background:#5D6B7A;"></i>14–26 Wire</span>
+          </div>
+        </div>
+
+        <div class="wire-panel">
+          <div class="panel-hdr">
+            <span class="panel-title">ALSO ON SUNDAY, 6 DECEMBER — 13 MORE VERIFIED STORIES</span>
+            <span class="panel-sub">REPORTED / CONFIRMED</span>
+          </div>
+          <div class="wire-grid">
+            <div class="wire-col">${leftWires}</div>
+            <div class="wire-col">${rightWires}</div>
+          </div>
         </div>
       </section>
 
-      <footer class="dc">
-        <div class="dc-top"><strong>DATE CHECK — LEFT OUT (OTHER DAYS' NEWS):</strong>${EDITION.dateCheck}</div>
-        <div class="dc-bot">${EDITION.provenance}</div>
+      <section class="date-check">
+        <span class="dc-lbl">DATE CHECK — LEFT OUT (OTHER DAYS' NEWS):</span> ${excludedStr}.
+      </section>
+
+      <footer class="foot-key">
+        <span><strong>HOW SURE:</strong> <strong>OFFICIAL</strong> primary agency/gov · <strong>CONFIRMED</strong> multiple outlets · <strong>CLAIM</strong> unverified single side · <strong>TODAY</strong> live 6 Dec.</span>
+        <span><strong>SOURCES:</strong> AP, Reuters, UN, WMO, IAEA, BOM, NWS, IEC Gambia, FIDE, F1, Nasdaq, CNA, The Hindu. Original vector art.</span>
       </footer>
-    </div>
-  </main>
+    </main>
+  </div>
 </body>
 </html>`;
 }
 
 function main() {
-  const previewDir = join(REPO_ROOT, "preview");
-  mkdirSync(previewDir, { recursive: true });
-  const htmlPath = join(previewDir, "poster.html");
-  const outPng = join(REPO_ROOT, "entry.png");
-
-  writeFileSync(htmlPath, buildHtml(), "utf8");
-  const chrome = findChrome();
+  const htmlPath = path.join("/tmp", "render_ed7_20261206.html");
+  const rawPng = path.join("/tmp", "render_ed7_20261206_raw.png");
+  fs.writeFileSync(htmlPath, buildHtml(), "utf8");
 
   execFileSync(
-    chrome,
+    CHROME_BIN,
     [
       "--headless=new",
       "--no-sandbox",
       "--disable-gpu",
-      "--disable-dev-shm-usage",
       "--hide-scrollbars",
       "--force-device-scale-factor=1",
       "--window-size=1024,1024",
-      "--virtual-time-budget=6000",
-      `--screenshot=${outPng}`,
+      `--screenshot=${rawPng}`,
       `file://${htmlPath}`,
     ],
     { stdio: "inherit" },
   );
 
-  const size = statSync(outPng).size;
-  process.stdout.write(`Rendered ${outPng} (${size} bytes)\n`);
+  // Convert to clean lossless RGB PNG + 300x300 thumbnail preview outside repo
+  execFileSync(
+    "uv",
+    [
+      "run",
+      "--with",
+      "pillow",
+      "python3",
+      "-c",
+      `
+from PIL import Image
+im = Image.open(${JSON.stringify(rawPng)}).convert("RGB")
+assert im.size == (1024, 1024), f"unexpected size {im.size}"
+im.save(${JSON.stringify(OUTPUT_PNG)}, "PNG", optimize=True, compress_level=9)
+im.resize((300, 300), Image.Resampling.LANCZOS).save(${JSON.stringify(PREVIEW_300)}, "PNG", optimize=True)
+`,
+    ],
+    { stdio: "inherit" },
+  );
+
+  fs.rmSync(htmlPath, { force: true });
+  fs.rmSync(rawPng, { force: true });
+
+  const stat = fs.statSync(OUTPUT_PNG);
+  console.log(`Rendered ${OUTPUT_PNG} (${stat.size} bytes) and ${PREVIEW_300}`);
 }
 
 main();
