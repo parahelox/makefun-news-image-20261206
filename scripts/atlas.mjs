@@ -1,7 +1,7 @@
 // Panoramic Top Cartographic Atlas (992x204) for "The World in One Day — Sunday, 6 December 2026".
 
 const MAP_W = 992;
-const MAP_H = 194;
+const MAP_H = 166;
 const LON_MIN = -168;
 const LON_MAX = 180;
 const LAT_MAX = 74;
@@ -9,7 +9,7 @@ const LAT_MIN = -54;
 
 export function project(lon, lat) {
   const x = 18 + ((lon - LON_MIN) / (LON_MAX - LON_MIN)) * (MAP_W - 36);
-  const y = 8 + ((LAT_MAX - lat) / (LAT_MAX - LAT_MIN)) * (MAP_H - 28);
+  const y = 6 + ((LAT_MAX - lat) / (LAT_MAX - LAT_MIN)) * (MAP_H - 24);
   return [Number(x.toFixed(1)), Number(y.toFixed(1))];
 }
 
@@ -103,7 +103,7 @@ export function renderTopAtlasSvg(leads, wireSpots, summaryText) {
   }
 
   const land = LANDMASSES.map(
-    (poly) => `<path d="${polyPath(poly)}" fill="url(#topLand)" stroke="#2F5A6E" stroke-width="0.85" stroke-linejoin="round" />`,
+    (poly) => `<path d="${polyPath(poly)}" fill="url(#topLand)" stroke="#8B7E60" stroke-width="0.8" stroke-linejoin="round" />`,
   ).join("\n");
 
   const [nycX, nycY] = project(-74.0, 40.7);
@@ -114,8 +114,8 @@ export function renderTopAtlasSvg(leads, wireSpots, summaryText) {
     .map((w) => {
       const [wx, wy] = project(w.lon, w.lat);
       return `
-        <circle cx="${wx}" cy="${wy}" r="2.7" fill="#5BC0EB" stroke="#081828" stroke-width="0.9" />
-        <text x="${wx + w.dx}" y="${wy + w.dy}" fill="#A9CCE3" font-size="8.6" font-weight="800" font-family="'Barlow Condensed','DejaVu Sans',sans-serif" letter-spacing="0.4">${w.label}</text>
+        <circle cx="${wx}" cy="${wy}" r="2.6" fill="#F4C95D" stroke="#081828" stroke-width="0.9" />
+        <text x="${wx + w.dx}" y="${wy + w.dy}" fill="#FFF3C8" font-size="8.4" font-weight="800" font-family="'Barlow Condensed','DejaVu Sans',sans-serif" letter-spacing="0.4" stroke="#081828" stroke-width="2.2" paint-order="stroke">${w.label}</text>
       `;
     })
     .join("\n");
@@ -146,12 +146,12 @@ export function renderTopAtlasSvg(leads, wireSpots, summaryText) {
     <svg viewBox="0 0 ${MAP_W} ${MAP_H}" width="${MAP_W}" height="${MAP_H}" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="topOcean" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#0D243A" />
-          <stop offset="100%" stop-color="#071625" />
+          <stop offset="0%" stop-color="#13314D" />
+          <stop offset="100%" stop-color="#091B2E" />
         </linearGradient>
         <linearGradient id="topLand" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#32596D" />
-          <stop offset="100%" stop-color="#224153" />
+          <stop offset="0%" stop-color="#DED3B4" />
+          <stop offset="100%" stop-color="#C4B694" />
         </linearGradient>
         <radialGradient id="topHeat" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stop-color="#FF5722" stop-opacity="0.55" />

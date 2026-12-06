@@ -88,6 +88,10 @@ function wallstreetArt() {
     </g>
     <polyline points="122,74 150,60 176,65 204,45 232,51 264,31 294,36 318,22" fill="none" stroke="#36F1CD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
     <circle cx="204" cy="45" r="3.4" fill="#F4C95D" /><circle cx="264" cy="31" r="3.4" fill="#36F1CD" />
+    <g transform="translate(174, 28)">
+      <rect width="58" height="22" rx="3.5" fill="#071828" fill-opacity="0.92" stroke="#36F1CD" stroke-width="1.2" />
+      <text x="29" y="15.5" fill="#36F1CD" font-size="14" font-weight="800" font-family="'Barlow Condensed','DejaVu Sans',sans-serif" text-anchor="middle">23/5</text>
+    </g>
   `;
 }
 
@@ -158,10 +162,15 @@ function europeArt() {
     <g fill="#0E203A" opacity="0.92">
       <rect x="176" y="42" width="20" height="36" /><rect x="200" y="34" width="24" height="44" />
       <path d="M232,78 L232,46 Q246,28 260,46 L260,78 Z" fill="#132B4C" />
+      <line x1="246" y1="24" x2="246" y2="37" stroke="#F5C73D" stroke-width="1.8" />
       <rect x="266" y="40" width="28" height="38" />
     </g>
     <rect x="166" y="68" width="156" height="5" fill="#1E66C8" />
     <rect x="166" y="73" width="156" height="5" fill="#F5C73D" />
+    <g transform="translate(128, 32)">
+      <rect width="74" height="26" rx="4" fill="#0B192C" fill-opacity="0.93" stroke="#FF5A5F" stroke-width="1.3" />
+      <text x="37" y="18" fill="#FFE082" font-size="15.5" font-weight="800" font-family="'Barlow Condensed','DejaVu Sans',sans-serif" text-anchor="middle">600K+ DEAD</text>
+    </g>
   `;
 }
 

@@ -144,10 +144,49 @@ export function buildHtml() {
   }
   .diamond { color: #D93038; font-size: 13px; }
 
+  /* Band 1b: KPI Numbers Strip */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    background: #FFFDF8;
+    border: 1.3px solid #0C1E33;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .kpi {
+    padding: 3px 7px;
+    border-right: 1px solid #D8CEB8;
+  }
+  .kpi:last-child { border-right: none; }
+  .kpi-val {
+    font-family: 'Playfair Display', 'DejaVu Serif', serif;
+    font-weight: 900;
+    font-size: 18px;
+    line-height: 1.02;
+    color: #B41F26;
+  }
+  .kpi-val sup {
+    font-family: 'Inter', sans-serif;
+    font-size: 8.5px;
+    font-weight: 800;
+    color: #0C1E33;
+    margin-left: 2px;
+  }
+  .kpi-label {
+    font-size: 9.1px;
+    line-height: 1.15;
+    font-weight: 700;
+    color: #203347;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
   /* Band 2: Top Panoramic Cartographic Atlas */
   .atlas-box {
     width: 992px;
-    height: 194px;
+    height: 166px;
     border: 1.5px solid #0C1E33;
     border-radius: 3px;
     overflow: hidden;
@@ -159,7 +198,7 @@ export function buildHtml() {
   .leads-grid {
     display: grid;
     grid-template-columns: repeat(3, 324px);
-    gap: 10px;
+    gap: 8px 10px;
   }
   .lead-card {
     background: #FFFDF8;
@@ -172,24 +211,24 @@ export function buildHtml() {
   }
   .scene-box {
     width: 322px;
-    height: 100px;
+    height: 98px;
     overflow: hidden;
     background: #0B1B2D;
     flex-shrink: 0;
   }
   .scene-box svg { width: 100%; height: 100%; display: block; }
   .card-copy {
-    padding: 5px 8px 4px 8px;
+    padding: 4px 8px 4px 8px;
     display: flex;
     flex-direction: column;
-    gap: 3px;
-    height: 82px;
+    gap: 2px;
+    height: 77px;
   }
   .card-headline {
     font-family: 'Playfair Display', 'DejaVu Serif', serif;
     font-weight: 800;
-    font-size: 16px;
-    line-height: 1.15;
+    font-size: 16.8px;
+    line-height: 1.12;
     color: #091524;
     white-space: nowrap;
     overflow: hidden;
@@ -197,10 +236,10 @@ export function buildHtml() {
     flex-shrink: 0;
   }
   .card-summary {
-    font-size: 10.6px;
-    line-height: 1.24;
+    font-size: 10.9px;
+    line-height: 1.21;
     font-weight: 500;
-    color: #1F3042;
+    color: #1A2B3D;
     flex-shrink: 0;
   }
   .card-src {
@@ -392,6 +431,14 @@ export function buildHtml() {
         <span class="diamond">◆</span>
       </div>
     </header>
+
+    <section class="kpi-strip">
+      ${EDITION.kpis
+        .map(
+          (k) => `<div class="kpi"><div class="kpi-val">${k.val}<sup>${k.sup}</sup></div><div class="kpi-label">${k.label}</div></div>`,
+        )
+        .join("\n")}
+    </section>
 
     <section class="atlas-box">
       ${renderTopAtlasSvg(LEADS, WIRE_SPOTS, EDITION.atlasSummary)}
