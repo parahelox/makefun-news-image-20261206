@@ -1,0 +1,4 @@
+out/
+preview/
+*.tar.gz
+.DS_Store
