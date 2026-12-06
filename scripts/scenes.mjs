@@ -1,384 +1,340 @@
-// Six clean, bold, high-contrast wide editorial illustrations (318x122) — zero micro-text noise.
-// Designed for instant visual storytelling at both 1024px and 300px thumbnail scale.
+// Eleven bespoke editorial vector illustrations:
+// 3 hero lead panels (316x84) and 8 secondary dispatch panels (236x54).
 
-const W = 318;
-const H = 122;
-
-function wallstreetScene() {
-  return `
-  <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+function heroWallstreet() {
+  return `<svg viewBox="0 0 316 84" width="316" height="84" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="wsSky" x1="0" y1="0" x2="1" y2="0.8">
-        <stop offset="0%" stop-color="#061423" />
-        <stop offset="58%" stop-color="#0E2E44" />
-        <stop offset="100%" stop-color="#225763" />
+      <linearGradient id="hwSky" x1="0" y1="0" x2="1" y2="0.8">
+        <stop offset="0%" stop-color="#061423" /><stop offset="56%" stop-color="#0E2E44" /><stop offset="100%" stop-color="#225763" />
       </linearGradient>
-      <radialGradient id="wsDawn" cx="92%" cy="82%" r="52%">
-        <stop offset="0%" stop-color="#F7CC60" stop-opacity="0.82" />
-        <stop offset="52%" stop-color="#E59036" stop-opacity="0.28" />
-        <stop offset="100%" stop-color="#0E2E44" stop-opacity="0" />
+      <radialGradient id="hwDawn" cx="92%" cy="80%" r="54%">
+        <stop offset="0%" stop-color="#F7CC60" stop-opacity="0.82" /><stop offset="100%" stop-color="#0E2E44" stop-opacity="0" />
       </radialGradient>
-      <linearGradient id="wsArea" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#36F1CD" stop-opacity="0.44" />
-        <stop offset="100%" stop-color="#36F1CD" stop-opacity="0.04" />
-      </linearGradient>
     </defs>
-    <rect width="${W}" height="${H}" fill="url(#wsSky)" />
-    <rect width="${W}" height="${H}" fill="url(#wsDawn)" />
-    <!-- Crescent moon & night stars -->
-    <circle cx="24" cy="22" r="8" fill="#FAE4A2" />
-    <circle cx="27.5" cy="19.5" r="7" fill="#071829" />
-    <circle cx="56" cy="16" r="1.4" fill="#E6F4F1" opacity="0.85" />
-    <circle cx="94" cy="21" r="1.2" fill="#E6F4F1" opacity="0.7" />
-    <circle cx="132" cy="13" r="1.5" fill="#FAE4A2" opacity="0.8" />
-    <!-- Subtle trading chart gridlines -->
-    <line x1="0" y1="40" x2="${W}" y2="40" stroke="#4CA6B8" stroke-opacity="0.16" stroke-width="0.9" />
-    <line x1="0" y1="68" x2="${W}" y2="68" stroke="#4CA6B8" stroke-opacity="0.16" stroke-width="0.9" />
-    <line x1="0" y1="96" x2="${W}" y2="96" stroke="#4CA6B8" stroke-opacity="0.16" stroke-width="0.9" />
-    <!-- Manhattan skyline left -->
+    <rect width="316" height="84" fill="url(#hwSky)" />
+    <rect width="316" height="84" fill="url(#hwDawn)" />
+    <circle cx="22" cy="18" r="6.5" fill="#FAE4A2" /><circle cx="25" cy="16" r="5.6" fill="#071829" />
     <g fill="#0A1E31">
-      <rect x="6" y="54" width="17" height="68" />
-      <polygon points="36,14 41,14 44,122 33,122" fill="#102E48" />
-      <line x1="38.5" y1="4" x2="38.5" y2="14" stroke="#9EE6DC" stroke-width="1.6" />
-      <rect x="24" y="48" width="12" height="74" />
-      <rect x="47" y="38" width="18" height="84" />
+      <rect x="6" y="38" width="15" height="46" /><polygon points="33,10 37,10 40,84 30,84" fill="#102E48" />
+      <rect x="22" y="34" width="10" height="50" /><rect x="44" y="28" width="16" height="56" />
     </g>
     <g fill="#F4C95D" opacity="0.78">
-      <rect x="10" y="61" width="3.5" height="3.5" /><rect x="16" y="61" width="3.5" height="3.5" />
-      <rect x="10" y="71" width="3.5" height="3.5" /><rect x="16" y="81" width="3.5" height="3.5" />
-      <rect x="51" y="45" width="4" height="3.5" /><rect x="57" y="45" width="4" height="3.5" />
-      <rect x="51" y="55" width="4" height="3.5" /><rect x="57" y="65" width="4" height="3.5" />
+      <rect x="10" y="44" width="3" height="3" /><rect x="15" y="52" width="3" height="3" />
+      <rect x="48" y="35" width="3.5" height="3" /><rect x="54" y="44" width="3.5" height="3" />
     </g>
-    <!-- Classical NYSE facade centerpiece -->
-    <g transform="translate(72, 54)">
-      <polygon points="0,15 44,0 88,15" fill="#DFD2B8" stroke="#0B1E30" stroke-width="1.1" />
-      <rect x="2" y="15" width="84" height="5" fill="#F4EBD7" />
-      <rect x="4" y="20" width="80" height="48" fill="#112C43" />
-      <g fill="#EBE0C7">
-        <rect x="9" y="20" width="6.5" height="44" />
-        <rect x="24" y="20" width="6.5" height="44" />
-        <rect x="40" y="20" width="6.5" height="44" />
-        <rect x="56" y="20" width="6.5" height="44" />
-        <rect x="71" y="20" width="6.5" height="44" />
+    <g transform="translate(68, 34)">
+      <polygon points="0,12 36,0 72,12" fill="#E3D6BC" stroke="#0B1E30" stroke-width="0.9" />
+      <rect x="2" y="12" width="68" height="4" fill="#F5ECD8" />
+      <rect x="4" y="16" width="64" height="34" fill="#112C43" />
+      <g fill="#ECE1C8">
+        <rect x="8" y="16" width="5.5" height="32" /><rect x="21" y="16" width="5.5" height="32" />
+        <rect x="34" y="16" width="5.5" height="32" /><rect x="47" y="16" width="5.5" height="32" />
+        <rect x="59" y="16" width="5.5" height="32" />
       </g>
-      <rect x="0" y="63" width="88" height="5" fill="#C9BA9A" />
     </g>
-    <!-- Asia dawn skyline silhouette right -->
-    <g fill="#122B3B" opacity="0.86">
-      <rect x="248" y="66" width="13" height="56" />
-      <rect x="266" y="54" width="15" height="68" />
-      <polygon points="295,38 303,122 287,122" />
+    <g fill="#122B3B" opacity="0.85">
+      <rect x="254" y="42" width="12" height="42" /><rect x="270" y="34" width="14" height="50" />
+      <polygon points="296,24 303,84 289,84" />
     </g>
-    <!-- Bold overnight trading surge curve & candlesticks -->
-    <path d="M 122 106 L 148 90 L 172 95 L 198 70 L 222 76 L 250 48 L 278 53 L 304 30 L 318 24 L 318 122 L 122 122 Z" fill="url(#wsArea)" />
-    <polyline points="122,106 148,90 172,95 198,70 222,76 250,48 278,53 304,30 318,24" fill="none" stroke="#36F1CD" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
-    <g stroke-width="1.6">
-      <line x1="172" y1="84" x2="172" y2="104" stroke="#F4C95D" /><rect x="168.5" y="88" width="7" height="10" fill="#F4C95D" />
-      <line x1="198" y1="59" x2="198" y2="82" stroke="#36F1CD" /><rect x="194.5" y="64" width="7" height="12" fill="#36F1CD" />
-      <line x1="250" y1="38" x2="250" y2="61" stroke="#36F1CD" /><rect x="246.5" y="42" width="7" height="13" fill="#36F1CD" />
-    </g>
-    <!-- Single bold high-contrast callout: 23/5 -->
-    <g transform="translate(178, 10)">
-      <rect x="0" y="0" width="128" height="30" rx="5" fill="#071828" fill-opacity="0.94" stroke="#36F1CD" stroke-width="1.6" />
-      <text x="12" y="21" fill="#36F1CD" font-size="18.5" font-weight="800" font-family="'Barlow Condensed','DejaVu Sans',sans-serif" letter-spacing="0.6">23/5</text>
-      <text x="58" y="20" fill="#FFFDF8" font-size="12.5" font-weight="800" font-family="'Barlow Condensed','DejaVu Sans',sans-serif" letter-spacing="0.5">9 PM ET</text>
+    <polyline points="118,74 146,60 170,65 198,46 226,51 258,30 288,34 314,16" fill="none" stroke="#36F1CD" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+    <g transform="translate(206, 7)">
+      <rect width="102" height="23" rx="4" fill="#071828" fill-opacity="0.93" stroke="#36F1CD" stroke-width="1.3" />
+      <text x="51" y="16" fill="#36F1CD" font-size="13.5" font-weight="800" font-family="'Barlow Condensed','DejaVu Sans',sans-serif" text-anchor="middle" letter-spacing="0.5">23/5 · 9 PM ET</text>
     </g>
   </svg>`;
 }
 
-function europeScene() {
-  return `
-  <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+function heroJerusalem() {
+  return `<svg viewBox="0 0 316 84" width="316" height="84" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="euSky" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#0E2244" />
-        <stop offset="56%" stop-color="#1E467D" />
-        <stop offset="100%" stop-color="#2A3A59" />
-      </linearGradient>
-      <linearGradient id="uaGold" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#2268C4" />
-        <stop offset="50%" stop-color="#2268C4" />
-        <stop offset="50%" stop-color="#F5C73D" />
-        <stop offset="100%" stop-color="#F5C73D" />
+      <linearGradient id="hjSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0F1F3A" /><stop offset="56%" stop-color="#284A7A" /><stop offset="100%" stop-color="#D49257" />
       </linearGradient>
     </defs>
-    <rect width="${W}" height="${H}" fill="url(#euSky)" />
-    <!-- Subtle European Union 12-star ring centered left -->
-    <g transform="translate(86, 58)">
-      <circle cx="0" cy="0" r="36" fill="none" stroke="#F4C95D" stroke-width="1.2" stroke-dasharray="2 7" opacity="0.55" />
-      <g fill="#F7D05A">
-        <circle cx="0" cy="-36" r="3.4" /><circle cx="18" cy="-31.2" r="3.4" /><circle cx="31.2" cy="-18" r="3.4" />
-        <circle cx="36" cy="0" r="3.4" /><circle cx="31.2" cy="18" r="3.4" /><circle cx="18" cy="31.2" r="3.4" />
-        <circle cx="0" cy="36" r="3.4" /><circle cx="-18" cy="31.2" r="3.4" /><circle cx="-31.2" cy="18" r="3.4" />
-        <circle cx="-36" cy="0" r="3.4" /><circle cx="-31.2" cy="-18" r="3.4" /><circle cx="-18" cy="-31.2" r="3.4" />
-      </g>
-      <!-- Fracture / disagreement lightning crack across EU funding block -->
-      <polyline points="-10,-16 4,-4 -6,6 10,18" fill="none" stroke="#FF5A5F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
-    </g>
-    <!-- Parliamentary chamber steps bottom-left -->
-    <path d="M 14 122 A 76 34 0 0 1 164 122 Z" fill="#102847" stroke="#5384BE" stroke-width="1.2" />
-    <path d="M 32 122 A 58 24 0 0 1 146 122 Z" fill="#173862" />
-    <!-- Stylized European & Kyiv skyline silhouette right -->
-    <g fill="#0E203A" opacity="0.9">
-      <rect x="184" y="62" width="18" height="60" />
-      <rect x="206" y="48" width="22" height="74" />
-      <path d="M 244 122 L 244 64 Q 258 42 272 64 L 272 122 Z" fill="#132B4C" />
-      <line x1="258" y1="36" x2="258" y2="50" stroke="#F5C73D" stroke-width="2" />
-      <rect x="278" y="58" width="26" height="64" />
-    </g>
-    <!-- Ukraine blue-and-gold horizon stripe -->
-    <rect x="176" y="106" width="142" height="8" fill="#1E66C8" />
-    <rect x="176" y="114" width="142" height="8" fill="#F5C73D" />
-    <!-- Bold high-contrast graphic plaque right -->
-    <g transform="translate(174, 14)">
-      <rect x="0" y="0" width="132" height="44" rx="5" fill="#0A182D" fill-opacity="0.94" stroke="#F5C73D" stroke-width="1.5" />
-      <text x="66" y="21" fill="#F7D05A" font-size="16" font-weight="800" font-family="'Barlow Condensed','DejaVu Sans',sans-serif" text-anchor="middle" letter-spacing="0.6">5 EU STATES</text>
-      <text x="66" y="37" fill="#FFFFFF" font-size="12.5" font-weight="800" font-family="'Barlow Condensed','DejaVu Sans',sans-serif" text-anchor="middle" letter-spacing="0.5">OPPOSE AID PLAN</text>
-    </g>
-  </svg>`;
-}
-
-function jerusalemScene() {
-  return `
-  <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="jerSky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#0F1F3A" />
-        <stop offset="56%" stop-color="#284A7A" />
-        <stop offset="100%" stop-color="#D49257" />
-      </linearGradient>
-      <linearGradient id="stoneGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#F5E8CC" />
-        <stop offset="100%" stop-color="#CCB48A" />
-      </linearGradient>
-    </defs>
-    <rect width="${W}" height="${H}" fill="url(#jerSky)" />
-    <!-- Jerusalem limestone hills -->
-    <path d="M0,96 Q74,78 156,92 T318,86 L318,122 L0,122 Z" fill="#273245" />
-    <!-- Iconic Knesset colonnade facade -->
-    <g transform="translate(14, 42)">
-      <rect x="0" y="0" width="166" height="14" fill="url(#stoneGrad)" stroke="#5A4B35" stroke-width="1" />
-      <rect x="6" y="14" width="154" height="44" fill="#152842" />
+    <rect width="316" height="84" fill="url(#hjSky)" />
+    <path d="M0,68 Q74,56 156,66 T316,62 L316,84 L0,84 Z" fill="#273245" />
+    <g transform="translate(14, 24)">
+      <rect x="0" y="0" width="160" height="11" fill="#F2E4C6" stroke="#5A4B35" stroke-width="0.9" />
+      <rect x="6" y="11" width="148" height="34" fill="#152842" />
       <g fill="#F7BC59" opacity="0.78">
-        <rect x="14" y="20" width="138" height="6" />
-        <rect x="14" y="33" width="138" height="6" />
-        <rect x="14" y="46" width="138" height="6" />
+        <rect x="14" y="16" width="132" height="4.5" /><rect x="14" y="25.5" width="132" height="4.5" /><rect x="14" y="35" width="132" height="4.5" />
       </g>
       <g fill="#ECE0C2">
-        <rect x="10" y="14" width="7" height="46" />
-        <rect x="28" y="14" width="7" height="46" />
-        <rect x="46" y="14" width="7" height="46" />
-        <rect x="64" y="14" width="7" height="46" />
-        <rect x="82" y="14" width="7" height="46" />
-        <rect x="100" y="14" width="7" height="46" />
-        <rect x="118" y="14" width="7" height="46" />
-        <rect x="136" y="14" width="7" height="46" />
-        <rect x="150" y="14" width="7" height="46" />
+        <rect x="10" y="11" width="6.5" height="36" /><rect x="28" y="11" width="6.5" height="36" />
+        <rect x="46" y="11" width="6.5" height="36" /><rect x="64" y="11" width="6.5" height="36" />
+        <rect x="82" y="11" width="6.5" height="36" /><rect x="100" y="11" width="6.5" height="36" />
+        <rect x="118" y="11" width="6.5" height="36" /><rect x="136" y="11" width="6.5" height="36" />
       </g>
-      <rect x="-4" y="58" width="174" height="11" fill="#C4AD84" />
-      <rect x="-8" y="69" width="182" height="11" fill="#8E7958" />
+      <rect x="-4" y="45" width="168" height="9" fill="#C4AD84" />
+      <rect x="-8" y="54" width="176" height="8" fill="#8E7958" />
     </g>
-    <!-- Giant high-contrast Midnight Countdown Clock right -->
-    <g transform="translate(248, 60)">
-      <circle cx="0" cy="0" r="44" fill="#0B192C" fill-opacity="0.94" stroke="#F4C95D" stroke-width="2.6" />
-      <circle cx="0" cy="0" r="36" fill="#152B49" stroke="#C69236" stroke-width="1.2" />
-      <!-- Clock ticks -->
-      <line x1="0" y1="-34" x2="0" y2="-28" stroke="#F4C95D" stroke-width="2.2" />
-      <line x1="34" y1="0" x2="28" y2="0" stroke="#F4C95D" stroke-width="2" />
-      <line x1="0" y1="34" x2="0" y2="28" stroke="#F4C95D" stroke-width="2" />
-      <line x1="-34" y1="0" x2="-28" y2="0" stroke="#F4C95D" stroke-width="2" />
-      <!-- Crimson urgent wedge 11:50 to 12:00 -->
-      <path d="M 0 0 L -18 -29 A 34 34 0 0 1 0 -34 Z" fill="#E63946" opacity="0.72" />
-      <!-- Clock hands at 11:55 -->
-      <line x1="0" y1="0" x2="-4" y2="-21" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" />
-      <line x1="0" y1="0" x2="-10" y2="-28" stroke="#FF5460" stroke-width="2.6" stroke-linecap="round" />
-      <circle cx="0" cy="0" r="3.6" fill="#F4C95D" />
-      <rect x="-36" y="10" width="72" height="18" rx="3" fill="#B81F26" stroke="#FFFDF8" stroke-width="1" />
-      <text x="0" y="23" fill="#FFFFFF" font-size="12.5" font-weight="800" font-family="'Barlow Condensed','DejaVu Sans',sans-serif" text-anchor="middle" letter-spacing="0.6">DEC 6 END</text>
+    <g transform="translate(248, 42)">
+      <circle cx="0" cy="0" r="32" fill="#0B192C" fill-opacity="0.94" stroke="#F4C95D" stroke-width="2.2" />
+      <circle cx="0" cy="0" r="25" fill="#152B49" stroke="#C69236" stroke-width="1" />
+      <path d="M 0 0 L -13 -21 A 24 24 0 0 1 0 -24 Z" fill="#E63946" opacity="0.75" />
+      <line x1="0" y1="0" x2="-3" y2="-15" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" />
+      <line x1="0" y1="0" x2="-8" y2="-20" stroke="#FF5460" stroke-width="2.2" stroke-linecap="round" />
+      <circle cx="0" cy="0" r="2.8" fill="#F4C95D" />
+      <rect x="-32" y="8" width="64" height="15" rx="2.5" fill="#B81F26" stroke="#FFFDF8" stroke-width="0.9" />
+      <text x="0" y="19" fill="#FFFFFF" font-size="10.5" font-weight="800" font-family="'Barlow Condensed','DejaVu Sans',sans-serif" text-anchor="middle">MIDNIGHT</text>
     </g>
   </svg>`;
 }
 
-function gambiaScene() {
-  return `
-  <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+function heroGambia() {
+  return `<svg viewBox="0 0 316 84" width="316" height="84" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="gamSky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#173830" />
-        <stop offset="56%" stop-color="#2D6A52" />
-        <stop offset="100%" stop-color="#E5A44B" />
-      </linearGradient>
-      <linearGradient id="drumRed" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#8C1D28" /><stop offset="45%" stop-color="#DF3E4B" /><stop offset="100%" stop-color="#751620" />
-      </linearGradient>
-      <linearGradient id="drumBlue" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#123C73" /><stop offset="45%" stop-color="#3276CE" /><stop offset="100%" stop-color="#0E2E59" />
-      </linearGradient>
-      <linearGradient id="drumGreen" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#175235" /><stop offset="45%" stop-color="#329961" /><stop offset="100%" stop-color="#124029" />
+      <linearGradient id="hgSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#173830" /><stop offset="56%" stop-color="#2D6A52" /><stop offset="100%" stop-color="#E5A44B" />
       </linearGradient>
     </defs>
-    <rect width="${W}" height="${H}" fill="url(#gamSky)" />
-    <rect x="0" y="88" width="${W}" height="34" fill="#132B24" />
-    <!-- Arch 22 Banjul gateway silhouette left -->
-    <g transform="translate(14, 38)" fill="#152E27" opacity="0.9">
-      <rect x="0" y="12" width="13" height="44" />
-      <rect x="38" y="12" width="13" height="44" />
-      <path d="M -3 12 Q 25 -6 54 12 L 54 21 L -3 21 Z" />
-      <rect x="13" y="21" width="25" height="8" />
+    <rect width="316" height="84" fill="url(#hgSky)" />
+    <rect x="0" y="62" width="316" height="22" fill="#132B24" />
+    <g transform="translate(14, 24)" fill="#152E27" opacity="0.9">
+      <rect x="0" y="10" width="11" height="36" /><rect x="32" y="10" width="11" height="36" />
+      <path d="M -2 10 Q 21 -4 45 10 L 45 17 L -2 17 Z" />
     </g>
-    <!-- Iconic Gambian Metal Ballot Drums (larger, dramatic, centered!) -->
-    <g transform="translate(76, 40)">
-      <!-- Red drum -->
-      <rect x="0" y="20" width="44" height="54" rx="4" fill="url(#drumRed)" stroke="#F4E9CE" stroke-width="1.2" />
-      <ellipse cx="22" cy="20" rx="22" ry="6" fill="#EB6973" stroke="#F4E9CE" stroke-width="1" />
-      <rect x="17" y="11" width="10" height="9" fill="#DCE1E6" />
-      <!-- Blue center drum with gleaming marble dropping in -->
-      <rect x="58" y="14" width="48" height="60" rx="5" fill="url(#drumBlue)" stroke="#FFFDF8" stroke-width="1.6" />
-      <ellipse cx="82" cy="14" rx="24" ry="6.5" fill="#63A2ED" stroke="#FFFDF8" stroke-width="1.2" />
-      <rect x="76" y="4" width="12" height="10" fill="#EFF3F7" />
-      <!-- Gleaming glass marble -->
-      <circle cx="82" cy="-12" r="7.5" fill="#FCE279" stroke="#FFFFFF" stroke-width="1.6" />
-      <circle cx="79.5" cy="-14.5" r="2.4" fill="#FFFFFF" />
-      <line x1="82" y1="-2" x2="82" y2="4" stroke="#FCE279" stroke-width="2" stroke-dasharray="2.5 1.5" />
-      <!-- Green drum -->
-      <rect x="120" y="20" width="44" height="54" rx="4" fill="url(#drumGreen)" stroke="#F4E9CE" stroke-width="1.2" />
-      <ellipse cx="142" cy="20" rx="22" ry="6" fill="#57BC84" stroke="#F4E9CE" stroke-width="1" />
-      <rect x="137" y="11" width="10" height="9" fill="#DCE1E6" />
+    <g transform="translate(78, 26)">
+      <rect x="0" y="14" width="38" height="40" rx="3.5" fill="#C9303D" stroke="#F4E9CE" stroke-width="1" />
+      <ellipse cx="19" cy="14" rx="19" ry="4.5" fill="#EA6570" stroke="#F4E9CE" stroke-width="0.9" />
+      <rect x="15" y="7" width="8" height="7" fill="#DCE1E6" />
+      <rect x="52" y="10" width="42" height="44" rx="4" fill="#2364B8" stroke="#FFFDF8" stroke-width="1.3" />
+      <ellipse cx="73" cy="10" rx="21" ry="5" fill="#5D9BE8" stroke="#FFFDF8" stroke-width="1" />
+      <rect x="68" y="2" width="10" height="8" fill="#EFF3F7" />
+      <circle cx="73" cy="-10" r="6" fill="#FCE279" stroke="#FFFFFF" stroke-width="1.4" />
+      <circle cx="71" cy="-12" r="2" fill="#FFFFFF" />
+      <rect x="108" y="14" width="38" height="40" rx="3.5" fill="#268550" stroke="#F4E9CE" stroke-width="1" />
+      <ellipse cx="127" cy="14" rx="19" ry="4.5" fill="#54B880" stroke="#F4E9CE" stroke-width="0.9" />
+      <rect x="123" y="7" width="8" height="7" fill="#DCE1E6" />
     </g>
-    <!-- Single crisp bold callout top-right -->
-    <g transform="translate(216, 10)">
-      <rect x="0" y="0" width="92" height="38" rx="5" fill="#0A1E18" fill-opacity="0.94" stroke="#F4C95D" stroke-width="1.5" />
-      <text x="46" y="18" fill="#F4C95D" font-size="14.5" font-weight="800" font-family="'Barlow Condensed','DejaVu Sans',sans-serif" text-anchor="middle">53 DISTRICTS</text>
-      <text x="46" y="32.5" fill="#FFFFFF" font-size="11.2" font-weight="800" font-family="'Barlow Condensed','DejaVu Sans',sans-serif" text-anchor="middle">MARBLE VOTE</text>
+    <g transform="translate(232, 8)">
+      <rect width="76" height="30" rx="4" fill="#0A1E18" fill-opacity="0.93" stroke="#F4C95D" stroke-width="1.3" />
+      <text x="38" y="14" fill="#F4C95D" font-size="11.5" font-weight="800" font-family="'Barlow Condensed','DejaVu Sans',sans-serif" text-anchor="middle">53 DISTRICTS</text>
+      <text x="38" y="25.5" fill="#FFFFFF" font-size="9.5" font-weight="700" font-family="'Barlow Condensed','DejaVu Sans',sans-serif" text-anchor="middle">1.15M VOTERS</text>
     </g>
   </svg>`;
 }
 
-function southChinaSeaScene() {
-  return `
-  <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+function secDoha() {
+  return `<svg viewBox="0 0 236 54" width="236" height="54" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="scsSky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#0B1F38" />
-        <stop offset="56%" stop-color="#1E4B72" />
-        <stop offset="100%" stop-color="#5B8FA8" />
-      </linearGradient>
-      <linearGradient id="scsSea" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#123F63" />
-        <stop offset="100%" stop-color="#071D33" />
+      <linearGradient id="sdSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1E1B3A" /><stop offset="60%" stop-color="#7A3E4A" /><stop offset="100%" stop-color="#E5A25C" />
       </linearGradient>
     </defs>
-    <rect width="${W}" height="${H}" fill="url(#scsSky)" />
-    <!-- Dramatic storm clouds over Luzon Strait -->
-    <ellipse cx="76" cy="24" rx="58" ry="15" fill="#2A587E" opacity="0.55" />
-    <ellipse cx="236" cy="20" rx="68" ry="14" fill="#183A5A" opacity="0.5" />
-    <!-- Deep ocean waves -->
-    <rect x="0" y="76" width="${W}" height="46" fill="url(#scsSea)" />
-    <path d="M0,84 Q36,78 72,84 T144,84 T216,84 T288,84 T318,84" fill="none" stroke="#8CCAE6" stroke-width="1.5" opacity="0.45" />
-    <path d="M0,98 Q42,92 84,98 T168,98 T252,98 T318,98" fill="none" stroke="#62A5C9" stroke-width="1.3" opacity="0.38" />
-    <!-- China Coast Guard cutter left (white hull with crimson diagonal stripe) -->
-    <g transform="translate(12, 46)">
-      <polygon points="0,34 86,34 98,22 14,22" fill="#EFF3F7" stroke="#0C2036" stroke-width="1.1" />
-      <polygon points="58,22 68,22 61,34 51,34" fill="#C8252C" />
-      <rect x="22" y="10" width="38" height="12" fill="#DCE4EC" stroke="#0C2036" stroke-width="0.9" />
-      <rect x="28" y="4" width="18" height="6" fill="#C4D0DC" />
-      <line x1="36" y1="-6" x2="36" y2="4" stroke="#EFF3F7" stroke-width="1.6" />
-      <!-- Water cannon turret on bow -->
-      <rect x="74" y="17" width="10" height="5" fill="#3B4F66" />
+    <rect width="236" height="54" fill="url(#sdSky)" />
+    <circle cx="118" cy="36" r="18" fill="#FBD685" opacity="0.48" />
+    <g fill="#1D2640">
+      <polygon points="10,40 30,14 50,40" />
+      <path d="M58,40 L58,12 Q65,4 72,12 L72,40 Z" />
+      <rect x="174" y="18" width="12" height="22" /><rect x="190" y="10" width="14" height="30" /><rect x="208" y="16" width="16" height="24" />
     </g>
-    <!-- Dramatic high-pressure white/cyan water cannon arc across open sea! -->
-    <path d="M 94 64 Q 158 18 214 66" fill="none" stroke="#E0F7FF" stroke-width="5.5" stroke-linecap="round" opacity="0.92" />
-    <path d="M 94 64 Q 158 24 212 69" fill="none" stroke="#7AE0FF" stroke-width="2.4" stroke-dasharray="6 4" opacity="0.88" />
-    <!-- Splash burst on Philippine vessel deck -->
-    <g fill="#FFFFFF" opacity="0.92">
-      <circle cx="212" cy="64" r="6" />
-      <circle cx="204" cy="57" r="4" />
-      <circle cx="219" cy="56" r="4.5" />
-      <circle cx="208" cy="50" r="2.8" />
-      <circle cx="222" cy="49" r="2.5" />
-    </g>
-    <!-- Philippine Coast Guard ship right (BRP Teresa Magbanua, white hull with orange/blue stripe) -->
-    <g transform="translate(200, 50)">
-      <polygon points="0,20 96,20 106,32 10,32" fill="#F4F6F9" stroke="#0C2036" stroke-width="1.1" />
-      <polygon points="24,20 34,20 40,32 30,32" fill="#E86A1F" />
-      <polygon points="36,20 41,20 47,32 42,32" fill="#1A4FA3" />
-      <rect x="44" y="8" width="38" height="12" fill="#DEE5ED" stroke="#0C2036" stroke-width="0.9" />
-      <rect x="54" y="2" width="16" height="6" fill="#C4D0DC" />
-      <line x1="62" y1="-8" x2="62" y2="2" stroke="#F4F6F9" stroke-width="1.6" />
-    </g>
-    <!-- Bold compact badge top-center -->
-    <g transform="translate(106, 9)">
-      <rect x="0" y="0" width="106" height="24" rx="4" fill="#081A2E" fill-opacity="0.92" stroke="#7AE0FF" stroke-width="1.3" />
-      <text x="53" y="16.5" fill="#E0F7FF" font-size="12.8" font-weight="800" font-family="'Barlow Condensed','DejaVu Sans',sans-serif" text-anchor="middle" letter-spacing="0.6">OFF LUZON · EEZ</text>
+    <rect x="0" y="40" width="236" height="14" fill="#132F44" />
+    <g transform="translate(118, 38)">
+      <path d="M -38 12 A 38 16 0 0 1 38 12 L 26 12 A 26 10 0 0 0 -26 12 Z" fill="#F5E9CE" stroke="#102136" stroke-width="1" />
+      <circle cx="-28" cy="4" r="3.4" fill="#2E6F95" stroke="#FFF" stroke-width="0.9" />
+      <circle cx="-14" cy="-2" r="3.4" fill="#C84B1C" stroke="#FFF" stroke-width="0.9" />
+      <circle cx="0" cy="-4" r="3.8" fill="#F4C95D" stroke="#FFF" stroke-width="1" />
+      <circle cx="14" cy="-2" r="3.4" fill="#2D6A4F" stroke="#FFF" stroke-width="0.9" />
+      <circle cx="28" cy="4" r="3.4" fill="#4DA8DA" stroke="#FFF" stroke-width="0.9" />
     </g>
   </svg>`;
 }
 
-function australiaScene() {
-  return `
-  <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+function secHormuz() {
+  return `<svg viewBox="0 0 236 54" width="236" height="54" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="ausSky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#7B1810" />
-        <stop offset="48%" stop-color="#DA4E1E" />
-        <stop offset="100%" stop-color="#F9B842" />
+      <linearGradient id="shSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1A1522" /><stop offset="55%" stop-color="#5B2626" /><stop offset="100%" stop-color="#CC6229" />
       </linearGradient>
-      <radialGradient id="ausSun" cx="52%" cy="38%" r="46%">
-        <stop offset="0%" stop-color="#FFF5BD" />
-        <stop offset="42%" stop-color="#FF9B26" stop-opacity="0.9" />
-        <stop offset="100%" stop-color="#DA4E1E" stop-opacity="0" />
-      </radialGradient>
     </defs>
-    <rect width="${W}" height="${H}" fill="url(#ausSky)" />
-    <rect width="${W}" height="${H}" fill="url(#ausSun)" />
-    <!-- Blazing Solar Heat Dome & thermal wave arcs -->
-    <circle cx="162" cy="44" r="27" fill="#FFF3B0" />
-    <path d="M 88 64 Q 162 12 236 64" fill="none" stroke="#FFF4B8" stroke-width="1.8" stroke-dasharray="6 3" opacity="0.78" />
-    <path d="M 66 76 Q 162 -2 258 76" fill="none" stroke="#FFE082" stroke-width="1.3" stroke-dasharray="4 4" opacity="0.58" />
-    <!-- Parched South Australian outback plains left -->
-    <path d="M 0 92 Q 76 78 156 94 L 156 122 L 0 122 Z" fill="#5C1C11" />
-    <!-- Sydney Harbour & Opera House sails right -->
-    <rect x="152" y="96" width="166" height="26" fill="#1F364C" />
-    <g transform="translate(174, 58)" fill="#FAF2E0" stroke="#4D1A12" stroke-width="1">
-      <path d="M 0 38 Q 14 5 34 17 Q 23 26 25 38 Z" />
-      <path d="M 25 38 Q 41 0 66 12 Q 52 24 54 38 Z" />
-      <path d="M 54 38 Q 68 14 88 21 Q 77 30 78 38 Z" />
-      <path d="M 79 38 Q 92 22 108 29 Q 100 34 101 38 Z" />
-      <rect x="-4" y="37" width="116" height="5" fill="#3B241E" stroke="none" />
+    <rect width="236" height="54" fill="url(#shSky)" />
+    <!-- Dark smoke plumes -->
+    <ellipse cx="64" cy="14" rx="22" ry="9" fill="#1B181E" opacity="0.68" />
+    <ellipse cx="148" cy="12" rx="28" ry="10" fill="#1B181E" opacity="0.72" />
+    <!-- Oil tanker silhouettes -->
+    <g fill="#121822">
+      <polygon points="18,39 98,39 104,31 24,31" /><rect x="26" y="23" width="16" height="8" />
+      <polygon points="118,39 214,39 220,30 124,30" /><rect x="192" y="21" width="18" height="9" />
     </g>
-    <!-- Crisp Bold Thermometer Plaque left -->
-    <g transform="translate(12, 12)">
-      <rect x="0" y="0" width="112" height="62" rx="5" fill="#2A0908" fill-opacity="0.93" stroke="#FFB74D" stroke-width="1.6" />
-      <rect x="13" y="9" width="8.5" height="33" rx="4" fill="#4D1D1A" stroke="#FFF3D1" stroke-width="1.1" />
-      <rect x="15.2" y="13" width="4.2" height="29" fill="#FF3B1F" />
-      <circle cx="17.2" cy="46" r="7.5" fill="#FF3B1F" stroke="#FFF3D1" stroke-width="1.2" />
-      <text x="33" y="31" fill="#FFE082" font-size="24" font-weight="800" font-family="'Barlow Condensed','DejaVu Sans',sans-serif">44°C+</text>
-      <text x="33" y="50" fill="#FFFFFF" font-size="12.2" font-weight="800" font-family="'Barlow Condensed','DejaVu Sans',sans-serif" letter-spacing="0.4">NSW · S. AUS</text>
+    <!-- Stylized flame cones on hulls -->
+    <polygon points="56,31 64,14 72,31" fill="#FF6A1A" /><polygon points="60,31 64,20 68,31" fill="#FFE066" />
+    <polygon points="140,30 150,11 160,30" fill="#FF4D1A" /><polygon points="145,30 150,18 155,30" fill="#FFF08A" />
+    <polygon points="164,30 171,17 178,30" fill="#FF7B24" />
+    <rect x="0" y="39" width="236" height="15" fill="#0F263B" />
+    <path d="M0,45 Q30,42 60,45 T120,45 T180,45 T236,45" fill="none" stroke="#F4A261" stroke-width="1.2" opacity="0.55" />
+  </svg>`;
+}
+
+function secEurope() {
+  return `<svg viewBox="0 0 236 54" width="236" height="54" xmlns="http://www.w3.org/2000/svg">
+    <rect width="236" height="54" fill="#132F5A" />
+    <g transform="translate(64, 27)">
+      <circle cx="0" cy="0" r="19" fill="none" stroke="#F7D05A" stroke-width="0.9" stroke-dasharray="2 4" opacity="0.55" />
+      <g fill="#F7D05A">
+        <circle cx="0" cy="-19" r="2.2" /><circle cx="13.4" cy="-13.4" r="2.2" /><circle cx="19" cy="0" r="2.2" />
+        <circle cx="13.4" cy="13.4" r="2.2" /><circle cx="0" cy="19" r="2.2" /><circle cx="-13.4" cy="13.4" r="2.2" />
+        <circle cx="-19" cy="0" r="2.2" /><circle cx="-13.4" cy="-13.4" r="2.2" />
+      </g>
+      <polyline points="-6,-10 3,-2 -4,4 6,11" fill="none" stroke="#FF5A5F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
     </g>
-    <!-- Bold Fire Ban Badge top-right -->
-    <g transform="translate(216, 12)">
-      <rect x="0" y="0" width="90" height="27" rx="4" fill="#B81D18" stroke="#FFF3D1" stroke-width="1.4" />
-      <text x="45" y="18.5" fill="#FFFFFF" font-size="12.2" font-weight="800" font-family="'Barlow Condensed','DejaVu Sans',sans-serif" text-anchor="middle" letter-spacing="0.5">TOTAL FIRE BAN</text>
+    <g fill="#0D203E">
+      <rect x="134" y="16" width="18" height="28" /><rect x="156" y="10" width="22" height="34" />
+      <path d="M184,44 L184,22 Q194,10 204,22 L204,44 Z" /><rect x="208" y="18" width="18" height="26" />
     </g>
+    <rect x="124" y="42" width="112" height="6" fill="#1E66C8" />
+    <rect x="124" y="48" width="112" height="6" fill="#F5C73D" />
+  </svg>`;
+}
+
+function secAustralia() {
+  return `<svg viewBox="0 0 236 54" width="236" height="54" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="saSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#8B1A10" /><stop offset="52%" stop-color="#DF531E" /><stop offset="100%" stop-color="#F9BC46" />
+      </linearGradient>
+    </defs>
+    <rect width="236" height="54" fill="url(#saSky)" />
+    <circle cx="116" cy="24" r="15" fill="#FFF3B0" />
+    <path d="M0,44 Q62,36 120,44 L120,54 L0,54 Z" fill="#5A1B10" />
+    <rect x="116" y="44" width="120" height="10" fill="#1F364C" />
+    <g transform="translate(132, 22)" fill="#FAF2E0" stroke="#4D1A12" stroke-width="0.8">
+      <path d="M 0 22 Q 8 2 21 10 Q 14 15 15 22 Z" />
+      <path d="M 16 22 Q 26 0 42 8 Q 33 15 34 22 Z" />
+      <path d="M 35 22 Q 44 8 58 13 Q 50 18 51 22 Z" />
+    </g>
+    <g transform="translate(10, 8)">
+      <rect width="74" height="32" rx="4" fill="#2A0908" fill-opacity="0.92" stroke="#FFB74D" stroke-width="1.2" />
+      <rect x="9" y="6" width="5" height="15" rx="2.5" fill="#FF3B1F" />
+      <circle cx="11.5" cy="23" r="4.5" fill="#FF3B1F" stroke="#FFF3D1" stroke-width="0.9" />
+      <text x="23" y="22" fill="#FFE082" font-size="16" font-weight="800" font-family="'Barlow Condensed','DejaVu Sans',sans-serif">44°C+</text>
+    </g>
+  </svg>`;
+}
+
+function secAbudhabi() {
+  return `<svg viewBox="0 0 236 54" width="236" height="54" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="sfSky" x1="0" y1="0" x2="1" y2="0.8">
+        <stop offset="0%" stop-color="#0B1328" /><stop offset="55%" stop-color="#2F1C4F" /><stop offset="100%" stop-color="#701E4A" />
+      </linearGradient>
+    </defs>
+    <rect width="236" height="54" fill="url(#sfSky)" />
+    <path d="M 22 33 Q 118 4 214 33" fill="none" stroke="#30E3CA" stroke-width="3" opacity="0.88" />
+    <rect x="0" y="33" width="236" height="21" fill="#18202E" />
+    <rect x="0" y="33" width="236" height="3" fill="#D92638" />
+    <!-- P2 Mercedes silver/teal -->
+    <g transform="translate(36, 36)">
+      <path d="M 0 8 L 10 4 L 38 4 L 50 8 L 58 9 L 58 12 L 0 12 Z" fill="#CFD8E0" />
+      <rect x="14" y="7" width="24" height="2" fill="#00D2BE" />
+      <circle cx="12" cy="12" r="4.2" fill="#0B0F17" stroke="#00D2BE" stroke-width="1.2" />
+      <circle cx="46" cy="12" r="4.2" fill="#0B0F17" stroke="#00D2BE" stroke-width="1.2" />
+    </g>
+    <!-- P1 Red Bull navy/crimson/gold -->
+    <g transform="translate(126, 38)">
+      <path d="M 0 9 L 12 4 L 46 4 L 60 8 L 72 9 L 72 12 L 0 12 Z" fill="#16234B" />
+      <rect x="20" y="5" width="22" height="4" fill="#E62B3B" />
+      <polygon points="62,8 72,9 70,11 60,10" fill="#F9C74F" />
+      <circle cx="14" cy="12" r="4.6" fill="#0B0F17" stroke="#F9C74F" stroke-width="1.3" />
+      <circle cx="56" cy="12" r="4.6" fill="#0B0F17" stroke="#F9C74F" stroke-width="1.3" />
+    </g>
+    <!-- Checkered flag accent -->
+    <g transform="translate(204, 6)">
+      <rect x="0" y="0" width="6" height="6" fill="#FFF" /><rect x="6" y="0" width="6" height="6" fill="#111" /><rect x="12" y="0" width="6" height="6" fill="#FFF" /><rect x="18" y="0" width="6" height="6" fill="#111" />
+      <rect x="0" y="6" width="6" height="6" fill="#111" /><rect x="6" y="6" width="6" height="6" fill="#FFF" /><rect x="12" y="6" width="6" height="6" fill="#111" /><rect x="18" y="6" width="6" height="6" fill="#FFF" />
+    </g>
+  </svg>`;
+}
+
+function secChess() {
+  return `<svg viewBox="0 0 236 54" width="236" height="54" xmlns="http://www.w3.org/2000/svg">
+    <rect width="236" height="54" fill="#2A1F3D" />
+    <!-- Perspective chessboard bottom half -->
+    <g transform="translate(0, 34)">
+      <rect x="0" y="0" width="236" height="20" fill="#EFE4C9" />
+      <rect x="0" y="0" width="29.5" height="10" fill="#5D4433" /><rect x="59" y="0" width="29.5" height="10" fill="#5D4433" />
+      <rect x="118" y="0" width="29.5" height="10" fill="#5D4433" /><rect x="177" y="0" width="29.5" height="10" fill="#5D4433" />
+      <rect x="29.5" y="10" width="29.5" height="10" fill="#5D4433" /><rect x="88.5" y="10" width="29.5" height="10" fill="#5D4433" />
+      <rect x="147.5" y="10" width="29.5" height="10" fill="#5D4433" /><rect x="206.5" y="10" width="29.5" height="10" fill="#5D4433" />
+    </g>
+    <!-- White King silhouette left (Gukesh has White) -->
+    <g transform="translate(46, 10)" fill="#FFFDF6" stroke="#221932" stroke-width="1.2">
+      <line x1="12" y1="-2" x2="12" y2="6" stroke="#F4C95D" stroke-width="2.2" />
+      <line x1="8" y1="2" x2="16" y2="2" stroke="#F4C95D" stroke-width="2.2" />
+      <path d="M 4 28 L 7 12 L 4 8 L 20 8 L 17 12 L 20 28 Z" />
+      <rect x="2" y="28" width="20" height="5" rx="2" />
+    </g>
+    <!-- Black King silhouette right (Sindarov leads 5.5-3.5) -->
+    <g transform="translate(164, 10)" fill="#151320" stroke="#D9C7A3" stroke-width="1.2">
+      <line x1="12" y1="-2" x2="12" y2="6" stroke="#D9C7A3" stroke-width="2" />
+      <line x1="8" y1="2" x2="16" y2="2" stroke="#D9C7A3" stroke-width="2" />
+      <path d="M 4 28 L 7 12 L 4 8 L 20 8 L 17 12 L 20 28 Z" />
+      <rect x="2" y="28" width="20" height="5" rx="2" />
+    </g>
+    <g transform="translate(86, 8)">
+      <rect width="64" height="22" rx="4" fill="#130E20" fill-opacity="0.92" stroke="#F4C95D" stroke-width="1.2" />
+      <text x="32" y="15.5" fill="#F4C95D" font-size="13.2" font-weight="800" font-family="'Barlow Condensed','DejaVu Sans',sans-serif" text-anchor="middle">5½ – 3½</text>
+    </g>
+  </svg>`;
+}
+
+function secStorms() {
+  return `<svg viewBox="0 0 236 54" width="236" height="54" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="stSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#141E2B" /><stop offset="65%" stop-color="#334B61" /><stop offset="100%" stop-color="#627D91" />
+      </linearGradient>
+    </defs>
+    <rect width="236" height="54" fill="url(#stSky)" />
+    <!-- Supercell cloud deck -->
+    <ellipse cx="78" cy="14" rx="58" ry="13" fill="#233447" />
+    <ellipse cx="164" cy="15" rx="64" ry="12" fill="#1A2736" />
+    <!-- Rotating funnel silhouette -->
+    <path d="M 134 22 Q 146 34 150 48 L 156 48 Q 158 34 168 22 Z" fill="#141F2B" opacity="0.88" />
+    <!-- Jagged golden lightning bolt -->
+    <polyline points="72,20 62,33 70,33 58,48" fill="none" stroke="#FFE156" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- Rain shafts -->
+    <g stroke="#9DD1F0" stroke-width="1" opacity="0.55">
+      <line x1="28" y1="24" x2="20" y2="44" /><line x1="42" y1="24" x2="34" y2="44" />
+      <line x1="94" y1="24" x2="86" y2="44" /><line x1="196" y1="24" x2="188" y2="44" />
+    </g>
+    <path d="M0,45 Q60,40 120,46 T236,44 L236,54 L0,54 Z" fill="#14231F" />
+  </svg>`;
+}
+
+function secCrypto() {
+  return `<svg viewBox="0 0 236 54" width="236" height="54" xmlns="http://www.w3.org/2000/svg">
+    <rect width="236" height="54" fill="#101828" />
+    <!-- Quantum qubit orbits left -->
+    <g transform="translate(46, 27)" opacity="0.88">
+      <ellipse cx="0" cy="0" rx="22" ry="8" fill="none" stroke="#38BDF8" stroke-width="1.2" transform="rotate(28)" />
+      <ellipse cx="0" cy="0" rx="22" ry="8" fill="none" stroke="#A78BFA" stroke-width="1.2" transform="rotate(-28)" />
+      <circle cx="0" cy="0" r="10" fill="#F59E0B" stroke="#FFFDF8" stroke-width="1.2" />
+      <text x="0" y="4.5" fill="#0B1320" font-size="13" font-weight="900" font-family="'Inter','DejaVu Sans',sans-serif" text-anchor="middle">₿</text>
+    </g>
+    <!-- Sharp downward crimson price drop curve right -->
+    <line x1="90" y1="16" x2="226" y2="16" stroke="#334155" stroke-width="0.7" />
+    <line x1="90" y1="32" x2="226" y2="32" stroke="#334155" stroke-width="0.7" />
+    <polyline points="92,14 118,17 140,12 162,26 184,23 206,40 226,44" fill="none" stroke="#F43F5E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="226" cy="44" r="3.4" fill="#F43F5E" stroke="#FFF" stroke-width="1" />
+    <rect x="158" y="6" width="68" height="17" rx="3" fill="#2A0F18" stroke="#F43F5E" stroke-width="1" />
+    <text x="192" y="18" fill="#FDA4AF" font-size="10.8" font-weight="800" font-family="'Barlow Condensed','DejaVu Sans',sans-serif" text-anchor="middle">LOW-$40K</text>
   </svg>`;
 }
 
 export function renderScene(key) {
   switch (key) {
-    case "wallstreet":
-      return wallstreetScene();
-    case "europe":
-      return europeScene();
-    case "jerusalem":
-      return jerusalemScene();
-    case "gambia":
-      return gambiaScene();
-    case "southchinasea":
-      return southChinaSeaScene();
-    case "australia":
-      return australiaScene();
-    default:
-      throw new Error(`Unknown scene key: ${key}`);
+    case "wallstreet": return heroWallstreet();
+    case "jerusalem": return heroJerusalem();
+    case "gambia": return heroGambia();
+    case "doha": return secDoha();
+    case "hormuz": return secHormuz();
+    case "europe": return secEurope();
+    case "australia": return secAustralia();
+    case "abudhabi": return secAbudhabi();
+    case "chess": return secChess();
+    case "storms": return secStorms();
+    case "crypto": return secCrypto();
+    default: throw new Error(`Unknown scene key: ${key}`);
   }
 }
