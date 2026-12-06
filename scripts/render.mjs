@@ -100,7 +100,7 @@ export function buildHtml() {
 
   /* Band 1: Masthead */
   .masthead {
-    height: 88px;
+    height: 86px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -111,7 +111,7 @@ export function buildHtml() {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-top: 2px;
+    padding-top: 1px;
   }
   .title-block {
     display: flex;
@@ -121,16 +121,16 @@ export function buildHtml() {
   .masthead-title {
     font-family: 'Playfair Display', 'DejaVu Serif', Georgia, serif;
     font-weight: 900;
-    font-size: 46px;
-    line-height: 0.96;
-    letter-spacing: 0.6px;
-    color: #0D1B2A;
+    font-size: 48px;
+    line-height: 0.94;
+    letter-spacing: 0.5px;
+    color: #0B1726;
   }
   .edition-tag {
     font-family: 'Barlow Condensed', 'DejaVu Sans', sans-serif;
     font-weight: 800;
-    font-size: 13px;
-    letter-spacing: 1.5px;
+    font-size: 13.5px;
+    letter-spacing: 1.4px;
     color: #8B1E24;
     border-left: 2px solid #C69236;
     padding-left: 10px;
@@ -147,12 +147,12 @@ export function buildHtml() {
     color: #FFFDF8;
     font-family: 'Barlow Condensed', 'DejaVu Sans', sans-serif;
     font-weight: 800;
-    font-size: 25px;
+    font-size: 26px;
     line-height: 1;
     letter-spacing: 1.2px;
     padding: 7px 14px 6px 14px;
     border-radius: 3px;
-    border: 1.5px solid #0F1D2E;
+    border: 1.6px solid #0F1D2E;
     box-shadow: 2px 2px 0 #0F1D2E;
   }
   .masthead-sub {
@@ -162,10 +162,10 @@ export function buildHtml() {
     border-top: 1px solid rgba(15, 29, 46, 0.25);
     padding-top: 4px;
     font-family: 'Barlow Condensed', 'DejaVu Sans', sans-serif;
-    font-weight: 700;
-    font-size: 12.2px;
-    letter-spacing: 1.3px;
-    color: #263A50;
+    font-weight: 800;
+    font-size: 12.8px;
+    letter-spacing: 1.2px;
+    color: #20344A;
   }
 
   /* Bands 2 & 4: Story Card Rows */
@@ -173,19 +173,19 @@ export function buildHtml() {
     display: grid;
     grid-template-columns: repeat(3, 320px);
     gap: 12px;
-    height: 252px;
+    height: 262px;
   }
   .card {
     background: #FFFDF8;
-    border: 1.5px solid #1A2C42;
+    border: 1.6px solid #16263A;
     border-radius: 4px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 2px 5px rgba(15, 29, 46, 0.12);
+    box-shadow: 0 2px 6px rgba(15, 29, 46, 0.13);
   }
   .card-bar {
-    height: 24px;
+    height: 25px;
     display: flex;
     align-items: center;
     gap: 7px;
@@ -193,13 +193,13 @@ export function buildHtml() {
     color: #FFFDF8;
   }
   .card-num {
-    width: 24px;
-    height: 24px;
+    width: 25px;
+    height: 25px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     font-weight: 800;
-    font-size: 13px;
+    font-size: 13.5px;
     color: #FFFFFF;
     border-right: 1px solid rgba(255, 255, 255, 0.35);
     flex-shrink: 0;
@@ -207,16 +207,16 @@ export function buildHtml() {
   .card-meta {
     font-family: 'Barlow Condensed', 'DejaVu Sans', sans-serif;
     font-weight: 800;
-    font-size: 13.4px;
+    font-size: 14px;
     letter-spacing: 0.9px;
     text-transform: uppercase;
     white-space: nowrap;
   }
   .scene-frame {
     width: 317px;
-    height: 114px;
+    height: 122px;
     overflow: hidden;
-    border-bottom: 1.5px solid #1A2C42;
+    border-bottom: 1.6px solid #16263A;
     background: #0D1E30;
     display: flex;
     align-items: center;
@@ -229,38 +229,38 @@ export function buildHtml() {
   }
   .card-copy {
     flex: 1;
-    padding: 7px 10px 6px 10px;
+    padding: 8px 10px 7px 10px;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    gap: 4px;
+    gap: 5px;
   }
   .card-headline {
     font-family: 'Barlow Condensed', 'DejaVu Sans', sans-serif;
     font-weight: 800;
-    font-size: 21.8px;
-    line-height: 1.04;
-    letter-spacing: 0.25px;
-    color: #0B1726;
+    font-size: 23px;
+    line-height: 1.02;
+    letter-spacing: 0.2px;
+    color: #0A1524;
     text-transform: uppercase;
   }
   .card-summary {
     font-family: 'Inter', 'DejaVu Sans', sans-serif;
     font-weight: 600;
-    font-size: 13.3px;
-    line-height: 1.29;
-    color: #19293B;
+    font-size: 14px;
+    line-height: 1.26;
+    color: #1A2B3E;
   }
 
   /* Band 3: Unified World Atlas Centerpiece */
   .atlas-frame {
     width: 984px;
-    height: 332px;
+    height: 320px;
     border: 2px solid #0F1D2E;
     border-radius: 4px;
     overflow: hidden;
     background: #0C1E30;
-    box-shadow: 0 3px 8px rgba(15, 29, 46, 0.2);
+    box-shadow: 0 3px 8px rgba(15, 29, 46, 0.22);
   }
   .atlas-frame svg {
     width: 100%;
@@ -270,39 +270,40 @@ export function buildHtml() {
 
   /* Band 5: Global Wire Footer Strip */
   .footer-wire {
-    height: 32px;
+    height: 30px;
     background: #0F1D2E;
     color: #FFFDF8;
     border-radius: 3px;
     display: flex;
     align-items: center;
-    padding: 0 12px;
-    gap: 10px;
-    border: 1px solid #C69236;
+    padding: 0 10px;
+    gap: 9px;
+    border: 1.2px solid #C69236;
   }
   .footer-tag {
     background: #C69236;
     color: #0B1624;
     font-family: 'Barlow Condensed', 'DejaVu Sans', sans-serif;
     font-weight: 800;
-    font-size: 12.5px;
-    letter-spacing: 0.9px;
-    padding: 3px 7px;
+    font-size: 13px;
+    letter-spacing: 0.8px;
+    padding: 2px 7px;
     border-radius: 2px;
     flex-shrink: 0;
   }
   .footer-text {
-    font-family: 'Inter', 'DejaVu Sans', sans-serif;
-    font-weight: 600;
-    font-size: 11.7px;
-    color: #F4EFE3;
+    font-family: 'Barlow Condensed', 'DejaVu Sans', sans-serif;
+    font-weight: 700;
+    font-size: 14.2px;
+    letter-spacing: 0.35px;
+    color: #F7F2E7;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
   .footer-sep {
     color: #F4C95D;
-    margin: 0 8px;
+    margin: 0 7px;
     font-weight: 800;
   }
 </style>
@@ -339,7 +340,7 @@ export function buildHtml() {
 
     <footer class="footer-wire">
       <span class="footer-tag">${EDITION.footerLead}</span>
-      <span class="footer-text">${EDITION.footerItems[0]}<span class="footer-sep">•</span>${EDITION.footerItems[1]}</span>
+      <span class="footer-text">${EDITION.footerItems.join('<span class="footer-sep">•</span>')}</span>
     </footer>
   </main>
 </body>

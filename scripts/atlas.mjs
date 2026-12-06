@@ -1,8 +1,8 @@
-// Editorial cartographic projection and simplified accurate landmass polygons
-// Authored directly for the 980x330 World Dispatch atlas panel.
+// Editorial cartographic world atlas (984x320) with sleek high-legibility 1-line city badges
+// and clean 6-continent spatial separation for Sunday, 6 December 2026.
 
-const MAP_W = 980;
-const MAP_H = 330;
+const MAP_W = 984;
+const MAP_H = 320;
 const LON_MIN = -168;
 const LON_MAX = 180;
 const LAT_MAX = 76;
@@ -38,7 +38,6 @@ const LANDMASSES = [
     [-124, 41], [-124, 48], [-130, 54], [-139, 59], [-150, 60], [-161, 55],
     [-166, 60],
   ],
-  // Baffin & Arctic Canada
   [[-82, 73], [-68, 70], [-62, 65], [-72, 63], [-78, 68]],
   [[-118, 75], [-98, 76], [-86, 73], [-106, 70], [-120, 72]],
   // Greenland
@@ -46,7 +45,7 @@ const LANDMASSES = [
     [-44, 60], [-52, 64], [-55, 71], [-68, 76], [-42, 76], [-22, 75],
     [-18, 70], [-28, 66], [-38, 62],
   ],
-  // Cuba & Hispaniola
+  // Caribbean
   [[-84, 22], [-78, 22], [-74, 20], [-77, 20], [-82, 21]],
   [[-74, 19], [-69, 19], [-69, 18], [-74, 18]],
   // South America
@@ -56,9 +55,8 @@ const LANDMASSES = [
     [-58, -38], [-64, -42], [-67, -48], [-68, -54], [-73, -53], [-75, -46],
     [-73, -38], [-71, -30], [-71, -18], [-76, -13], [-81, -5], [-79, 2],
   ],
-  // Iceland
+  // Iceland, Great Britain & Ireland
   [[-24, 65], [-14, 66], [-14, 64], [-22, 63]],
-  // Great Britain & Ireland
   [[-5, 50], [1, 51], [1, 53], [-2, 58], [-6, 58], [-5, 54], [-5, 52]],
   [[-10, 52], [-6, 52], [-6, 55], [-9, 55]],
   // Continental Europe & Scandinavia
@@ -71,7 +69,6 @@ const LANDMASSES = [
     [23, 37], [20, 39], [16, 44], [14, 45], [16, 40], [18, 40], [14, 38],
     [12, 42], [9, 44], [4, 43], [1, 41], [-5, 36],
   ],
-  // Italy Sicily & Sardinia
   [[12, 38], [15, 38], [15, 37], [12, 37]],
   // Africa
   [
@@ -81,7 +78,6 @@ const LANDMASSES = [
     [15, -26], [12, -17], [13, -10], [11, -4], [9, 4], [2, 6], [-4, 5],
     [-8, 5], [-13, 9], [-17, 15], [-16, 21], [-12, 28], [-9, 32],
   ],
-  // Madagascar
   [[44, -25], [47, -25], [50, -15], [49, -12], [46, -16], [44, -21]],
   // Asia & Middle East
   [
@@ -95,31 +91,23 @@ const LANDMASSES = [
     [51, 30], [49, 29], [52, 24], [56, 26], [59, 22], [54, 17], [44, 13],
     [40, 18], [36, 27], [34, 31], [35, 36], [30, 36],
   ],
-  // Sri Lanka
   [[80, 9], [82, 8], [81, 6], [79, 7]],
-  // Taiwan
   [[120.5, 25], [122, 24], [121, 22], [120, 23]],
-  // Japan (Honshu/Hokkaido/Kyushu)
   [[141, 45], [145, 44], [144, 42], [140, 42]],
   [[141, 41], [141, 36], [136, 34], [131, 34], [130, 31], [132, 33], [137, 36], [140, 39]],
-  // Philippines
   [[120, 18], [122, 16], [124, 12], [126, 7], [123, 7], [121, 13]],
-  // Sumatra, Java, Borneo, Sulawesi
   [[95, 5], [99, 2], [105, -5], [104, -6], [98, 0]],
   [[106, -6], [114, -7], [114, -8], [106, -7]],
   [[109, 2], [116, 6], [118, 2], [115, -3], [110, -3]],
   [[119, 1], [122, 1], [122, -4], [119, -4]],
-  // New Guinea
   [[132, -1], [141, -3], [149, -9], [147, -10], [139, -8], [134, -4]],
-  // Australia
+  // Australia, Tasmania & New Zealand
   [
     [114, -22], [122, -17], [130, -12], [136, -12], [137, -16], [141, -17],
     [142, -11], [146, -18], [153, -27], [153, -32], [150, -37], [145, -38],
     [140, -37], [136, -35], [131, -32], [122, -34], [115, -34], [114, -28],
   ],
-  // Tasmania
   [[145, -41], [148, -41], [147, -43], [145, -43]],
-  // New Zealand
   [[173, -35], [178, -38], [175, -41], [173, -39]],
   [[171, -41], [174, -42], [169, -46], [166, -46]],
 ];
@@ -130,7 +118,7 @@ export function renderAtlasSvg(stories, caption) {
     const [x1, y1] = project(lon, LAT_MAX);
     const [x2, y2] = project(lon, LAT_MIN);
     graticuleLines.push(
-      `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#3B6482" stroke-opacity="0.24" stroke-width="0.7" />`,
+      `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#416D8D" stroke-opacity="0.22" stroke-width="0.7" />`,
     );
   }
   for (let lat = -30; lat <= 60; lat += 30) {
@@ -138,87 +126,67 @@ export function renderAtlasSvg(stories, caption) {
     const [x2, y2] = project(LON_MAX, lat);
     const isEquator = lat === 0;
     graticuleLines.push(
-      `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${isEquator ? "#C69236" : "#3B6482"}" stroke-opacity="${isEquator ? "0.38" : "0.24"}" stroke-width="${isEquator ? "1.0" : "0.7"}" ${isEquator ? 'stroke-dasharray="4 4"' : ""} />`,
+      `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${isEquator ? "#C69236" : "#416D8D"}" stroke-opacity="${isEquator ? "0.35" : "0.22"}" stroke-width="${isEquator ? "1.0" : "0.7"}" ${isEquator ? 'stroke-dasharray="4 4"' : ""} />`,
     );
   }
 
   const landPaths = LANDMASSES.map(
     (poly) =>
-      `<path d="${polyPath(poly)}" fill="url(#landGrad)" stroke="#7F7356" stroke-width="0.9" stroke-linejoin="round" />`,
+      `<path d="${polyPath(poly)}" fill="url(#landGrad)" stroke="#7F7254" stroke-width="0.95" stroke-linejoin="round" />`,
   ).join("\n");
 
-  // Special thematic map overlays tied strictly to Dec 6 stories:
-  // 1) New York -> Tokyo / Singapore 23/5 overnight trading bridge arc
   const [nycX, nycY] = project(-74.0, 40.7);
   const [tokX, tokY] = project(139.7, 35.7);
-  const [sgX, sgY] = project(103.8, 1.3);
   const [ausX, ausY] = project(145.5, -34.2);
 
-  const tradeArcs = `
-    <path d="M ${nycX} ${nycY} Q 545 14 ${tokX} ${tokY}" fill="none" stroke="#F4C95D" stroke-width="1.6" stroke-dasharray="5 4" stroke-opacity="0.82" />
-    <path d="M ${tokX} ${tokY} Q 828 148 ${sgX} ${sgY}" fill="none" stroke="#F4C95D" stroke-width="1.3" stroke-dasharray="3 3" stroke-opacity="0.72" />
-    <circle cx="${tokX}" cy="${tokY}" r="3.4" fill="#F4C95D" stroke="#0F1D2E" stroke-width="1" />
-    <rect x="${tokX + 5}" y="${tokY - 7}" width="38" height="14" rx="2" fill="#091726" fill-opacity="0.88" />
-    <text x="${tokX + 24}" y="${tokY + 3.2}" fill="#F4C95D" font-size="9.5" font-weight="800" font-family="'Barlow Condensed','DejaVu Sans',sans-serif" text-anchor="middle" letter-spacing="0.5">TOKYO</text>
-    <circle cx="${sgX}" cy="${sgY}" r="3.1" fill="#F4C95D" stroke="#0F1D2E" stroke-width="1" />
-    <rect x="${sgX + 5}" y="${sgY - 7}" width="54" height="14" rx="2" fill="#091726" fill-opacity="0.9" />
-    <text x="${sgX + 32}" y="${sgY + 3.2}" fill="#F4C95D" font-size="9" font-weight="800" font-family="'Barlow Condensed','DejaVu Sans',sans-serif" text-anchor="middle" letter-spacing="0.4">SINGAPORE</text>
-    <rect x="524" y="42" width="118" height="16" rx="2.5" fill="#091726" fill-opacity="0.9" stroke="#F4C95D" stroke-width="0.8" />
-    <text x="583" y="53" fill="#F4C95D" font-size="8.9" font-weight="800" font-family="'Barlow Condensed','DejaVu Sans',sans-serif" text-anchor="middle" letter-spacing="0.6">23/5 OVERNIGHT BRIDGE</text>
-  `;
-
-  // 2) SE Australia heat-dome thermal aura (Story 5)
-  const heatAura = `
+  // Clean thematic links: NYC <-> Tokyo 23/5 arc & SE Australia thermal dome
+  const thematicLayers = `
     <circle cx="${ausX}" cy="${ausY}" r="42" fill="url(#heatDomeGrad)" />
-    <circle cx="${ausX}" cy="${ausY}" r="24" fill="none" stroke="#FF7B3B" stroke-width="1" stroke-dasharray="3 2" stroke-opacity="0.7" />
+    <circle cx="${ausX}" cy="${ausY}" r="24" fill="none" stroke="#FF7B3B" stroke-width="1.2" stroke-dasharray="3 2" stroke-opacity="0.78" />
+    <path d="M ${nycX} ${nycY} Q 545 8 ${tokX} ${tokY}" fill="none" stroke="#F4C95D" stroke-width="1.7" stroke-dasharray="6 4" stroke-opacity="0.82" />
+    <circle cx="${tokX}" cy="${tokY}" r="3.8" fill="#F4C95D" stroke="#0B1928" stroke-width="1.2" />
+    <rect x="${tokX + 7}" y="${tokY - 9}" width="46" height="17" rx="3" fill="#091726" fill-opacity="0.92" stroke="#F4C95D" stroke-width="0.9" />
+    <text x="${tokX + 30}" y="${tokY + 3.5}" fill="#F4C95D" font-size="11.2" font-weight="800" font-family="'Barlow Condensed','DejaVu Sans',sans-serif" text-anchor="middle" letter-spacing="0.5">TOKYO</text>
   `;
 
-  // Render leader lines, callout pills, and cleanly separated numbered pins
+  // Sleek, high-legibility 1-line city badges (13px bold — crisp even at 300px!)
   const callouts = stories
     .map((s) => {
-      const [rawX, rawY] = project(s.lon, s.lat);
-      const px = Number((rawX + (s.pinOffsetX || 0)).toFixed(1));
-      const py = Number((rawY + (s.pinOffsetY || 0)).toFixed(1));
-      const boxW = 156;
-      const boxH = 40;
-      const anchorX = s.labelX + boxW < px ? s.labelX + boxW : s.labelX > px ? s.labelX : s.labelX + boxW / 2;
-      const anchorY = s.labelY + boxH < py ? s.labelY + boxH : s.labelY > py ? s.labelY : s.labelY + boxH / 2;
+      const [px, py] = project(s.lon, s.lat);
+      const boxW = 128;
+      const boxH = 28;
+      const anchorX =
+        s.labelX + boxW < px ? s.labelX + boxW : s.labelX > px ? s.labelX : s.labelX + boxW / 2;
+      const anchorY =
+        s.labelY + boxH < py ? s.labelY + boxH : s.labelY > py ? s.labelY : s.labelY + boxH / 2;
       const midX = ((px + anchorX) / 2).toFixed(1);
-      const midY = (anchorY).toFixed(1);
-      const offsetTick =
-        s.pinOffsetX || s.pinOffsetY
-          ? `<line x1="${rawX}" y1="${rawY}" x2="${px}" y2="${py}" stroke="#FFFDF8" stroke-width="1.1" /><circle cx="${rawX}" cy="${rawY}" r="2.2" fill="#FFFDF8" />`
-          : "";
+      const midY = anchorY.toFixed(1);
 
       return `
         <g>
-          <polyline points="${px},${py} ${midX},${midY} ${anchorX},${anchorY}" fill="none" stroke="#F6F1E5" stroke-width="1.35" stroke-opacity="0.86" />
-          ${offsetTick}
-          <circle cx="${px}" cy="${py}" r="11.5" fill="${s.accent}" fill-opacity="0.28" />
-          <circle cx="${px}" cy="${py}" r="7.6" fill="${s.accent}" stroke="#FFFDF8" stroke-width="1.6" />
-          <text x="${px}" y="${py + 3.4}" fill="#FFFFFF" font-size="9.6" font-weight="800" font-family="'Inter','DejaVu Sans',sans-serif" text-anchor="middle">${s.id}</text>
+          <polyline points="${px},${py} ${midX},${midY} ${anchorX},${anchorY}" fill="none" stroke="#FFFDF8" stroke-width="1.6" stroke-opacity="0.88" />
+          <circle cx="${px}" cy="${py}" r="13.5" fill="${s.accent}" fill-opacity="0.32" />
+          <circle cx="${px}" cy="${py}" r="9" fill="${s.accent}" stroke="#FFFDF8" stroke-width="1.8" />
+          <text x="${px}" y="${py + 4.1}" fill="#FFFFFF" font-size="11.5" font-weight="800" font-family="'Inter','DejaVu Sans',sans-serif" text-anchor="middle">${s.id}</text>
           <g transform="translate(${s.labelX}, ${s.labelY})">
-            <rect x="0" y="0" width="${boxW}" height="${boxH}" rx="4" fill="#0A1726" fill-opacity="0.94" stroke="${s.accent}" stroke-width="1.6" />
-            <rect x="0" y="0" width="23" height="${boxH}" rx="3" fill="${s.accent}" />
-            <text x="11.5" y="25" fill="#FFFFFF" font-size="13.5" font-weight="800" font-family="'Inter','DejaVu Sans',sans-serif" text-anchor="middle">${s.id}</text>
-            <text x="30" y="16.5" fill="#FFFDF8" font-size="12" font-weight="800" font-family="'Barlow Condensed','DejaVu Sans',sans-serif" letter-spacing="0.5">${s.mapLabel}</text>
-            <text x="30" y="32" fill="#DCE6F0" font-size="10.4" font-weight="600" font-family="'Inter','DejaVu Sans',sans-serif">${s.mapSub}</text>
+            <rect x="0" y="0" width="${boxW}" height="${boxH}" rx="4" fill="#091624" fill-opacity="0.95" stroke="${s.accent}" stroke-width="1.8" />
+            <rect x="0" y="0" width="24" height="${boxH}" rx="3" fill="${s.accent}" />
+            <text x="12" y="19" fill="#FFFFFF" font-size="13.5" font-weight="800" font-family="'Inter','DejaVu Sans',sans-serif" text-anchor="middle">${s.id}</text>
+            <text x="32" y="19" fill="#FFFDF8" font-size="13.6" font-weight="800" font-family="'Barlow Condensed','DejaVu Sans',sans-serif" letter-spacing="0.6">${s.mapLabel}</text>
           </g>
         </g>
       `;
     })
     .join("\n");
 
-  // Compass rose in bottom-left ocean
   const compass = `
-    <g transform="translate(54, 274)" opacity="0.68">
-      <circle cx="0" cy="0" r="18" fill="none" stroke="#C69236" stroke-width="0.9" />
-      <circle cx="0" cy="0" r="14" fill="none" stroke="#C69236" stroke-width="0.5" stroke-dasharray="2 2" />
+    <g transform="translate(52, 266)" opacity="0.72">
+      <circle cx="0" cy="0" r="18" fill="none" stroke="#C69236" stroke-width="1" />
       <polygon points="0,-16 3.5,-3 0,-6 -3.5,-3" fill="#F4C95D" />
       <polygon points="0,16 3.5,3 0,6 -3.5,3" fill="#89A6BC" />
       <polygon points="16,0 3,3.5 6,0 3,-3.5" fill="#89A6BC" />
       <polygon points="-16,0 -3,3.5 -6,0 -3,-3.5" fill="#89A6BC" />
-      <text x="0" y="-20" fill="#F4C95D" font-size="8.5" font-weight="800" text-anchor="middle" font-family="'Inter','DejaVu Sans',sans-serif">N</text>
+      <text x="0" y="-20" fill="#F4C95D" font-size="9.5" font-weight="800" text-anchor="middle" font-family="'Inter','DejaVu Sans',sans-serif">N</text>
     </g>
   `;
 
@@ -226,21 +194,21 @@ export function renderAtlasSvg(stories, caption) {
     <svg viewBox="0 0 ${MAP_W} ${MAP_H}" width="${MAP_W}" height="${MAP_H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="World News Atlas for Sunday 6 December 2026">
       <defs>
         <linearGradient id="oceanGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#17344D" />
-          <stop offset="55%" stop-color="#10263A" />
-          <stop offset="100%" stop-color="#0A1A29" />
+          <stop offset="0%" stop-color="#173550" />
+          <stop offset="55%" stop-color="#10273C" />
+          <stop offset="100%" stop-color="#0A1A2A" />
         </linearGradient>
-        <radialGradient id="oceanGlow" cx="52%" cy="44%" r="60%">
-          <stop offset="0%" stop-color="#245173" stop-opacity="0.45" />
-          <stop offset="100%" stop-color="#091522" stop-opacity="0.25" />
+        <radialGradient id="oceanGlow" cx="50%" cy="44%" r="60%">
+          <stop offset="0%" stop-color="#27587D" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#081421" stop-opacity="0.24" />
         </radialGradient>
         <linearGradient id="landGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#E2D7B9" />
+          <stop offset="0%" stop-color="#E6DCC0" />
           <stop offset="100%" stop-color="#CBBCA0" />
         </linearGradient>
         <radialGradient id="heatDomeGrad" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#FF4D1A" stop-opacity="0.58" />
-          <stop offset="55%" stop-color="#F7931E" stop-opacity="0.26" />
+          <stop offset="0%" stop-color="#FF4A18" stop-opacity="0.62" />
+          <stop offset="55%" stop-color="#F7931E" stop-opacity="0.28" />
           <stop offset="100%" stop-color="#F7931E" stop-opacity="0" />
         </radialGradient>
       </defs>
@@ -248,13 +216,12 @@ export function renderAtlasSvg(stories, caption) {
       <rect x="0" y="0" width="${MAP_W}" height="${MAP_H}" fill="url(#oceanGlow)" />
       ${graticuleLines.join("\n")}
       ${landPaths}
-      ${heatAura}
-      ${tradeArcs}
+      ${thematicLayers}
       ${compass}
       ${callouts}
-      <g transform="translate(88, 296)">
-        <rect x="0" y="0" width="326" height="22" rx="3" fill="#091624" fill-opacity="0.88" stroke="#C69236" stroke-width="0.9" />
-        <text x="10" y="14.5" fill="#F4E9CE" font-size="10.2" font-weight="700" font-family="'Barlow Condensed','DejaVu Sans',sans-serif" letter-spacing="1.1">${caption}</text>
+      <g transform="translate(86, 286)">
+        <rect x="0" y="0" width="368" height="24" rx="3" fill="#091624" fill-opacity="0.92" stroke="#C69236" stroke-width="1.1" />
+        <text x="12" y="16" fill="#F4E9CE" font-size="12.2" font-weight="800" font-family="'Barlow Condensed','DejaVu Sans',sans-serif" letter-spacing="1.1">${caption}</text>
       </g>
     </svg>
   `;
