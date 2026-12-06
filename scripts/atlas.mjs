@@ -1,7 +1,7 @@
-// Proper-proportion cartographic world map (322x168) for Edition 8.
-// Separates closely clustered Mideast/South Asia/Europe pins cleanly with zero overlap.
+// Proper-proportion cartographic world map (334x168) for Edition 9.
+// Crisp flat daylight ocean & warm sand landmasses with non-overlapping numbered pins 1..13.
 
-const MAP_W = 322;
+const MAP_W = 334;
 const MAP_H = 168;
 const LON_MIN = -168;
 const LON_MAX = 180;
@@ -68,19 +68,18 @@ const LANDMASSES = [
   [[172, -35], [178, -38], [170, -46], [167, -44]],
 ];
 
-// Non-overlapping pin offsets [dx, dy] for Edition 8 story IDs 1..13
 const PIN_OFFSET = {
-  1: [4, -14],    // Hormuz -> N into Iran
-  2: [18, -5],    // Reko Diq Pakistan -> E into Pakistan/India
-  3: [-5, 0],     // San Francisco / Global Crypto
-  4: [-5, 2],     // The Gambia
-  5: [7, -4],     // Wall Street NY
-  6: [-9, -11],   // Israel -> NW into Med
-  7: [-15, 3],    // Gaza -> W into Egypt/Med
-  8: [16, 11],    // Abu Dhabi -> SE Arabian Sea
+  1: [4, -14],    // Hormuz -> N
+  2: [-4, 2],     // Gambia
+  3: [7, -4],     // Wall Street
+  4: [19, -4],    // Reko Diq Pakistan -> E
+  5: [-4, 0],     // Global Crypto (SF)
+  6: [-9, -11],   // Israel -> NW
+  7: [-15, 3],    // Gaza -> W
+  8: [16, 11],    // Abu Dhabi -> SE
   9: [-5, -5],    // Geneva
   10: [0, 0],     // Australia
-  11: [-6, 16],   // Doha -> S into Arabia
+  11: [-6, 16],   // Doha -> S
   12: [0, 4],     // DR Congo
   13: [-6, 6],    // US South
 };
@@ -92,8 +91,6 @@ export function renderCartographicMapSvg(heroes, features, wires) {
   ).join("\n");
 
   const eqY = project(0, 0)[1];
-  const n30Y = project(0, 30)[1];
-  const s30Y = project(0, -30)[1];
 
   const wireDots = wires
     .filter((w) => w.lon !== null && w.lat !== null)
@@ -136,8 +133,8 @@ export function renderCartographicMapSvg(heroes, features, wires) {
       return `
         <g>
           ${lead}
-          <circle cx="${px}" cy="${py}" r="7.4" fill="#B82126" stroke="#FFFFFF" stroke-width="1.3" />
-          <text x="${px}" y="${py + 2.8}" fill="#FFFFFF" font-size="8.5" font-weight="800" font-family="'Inter','DejaVu Sans',sans-serif" text-anchor="middle">${s.id}</text>
+          <circle cx="${px}" cy="${py}" r="7.5" fill="#B82126" stroke="#FFFFFF" stroke-width="1.3" />
+          <text x="${px}" y="${py + 2.8}" fill="#FFFFFF" font-size="8.6" font-weight="800" font-family="'Inter','DejaVu Sans',sans-serif" text-anchor="middle">${s.id}</text>
         </g>
       `;
     })
@@ -146,9 +143,7 @@ export function renderCartographicMapSvg(heroes, features, wires) {
   return `
     <svg viewBox="0 0 ${MAP_W} ${MAP_H}" width="${MAP_W}" height="${MAP_H}" xmlns="http://www.w3.org/2000/svg">
       <rect width="${MAP_W}" height="${MAP_H}" fill="#DFEAF3" />
-      <line x1="0" y1="${n30Y}" x2="${MAP_W}" y2="${n30Y}" stroke="#C4D4E2" stroke-width="0.5" stroke-dasharray="2 3" />
       <line x1="0" y1="${eqY}" x2="${MAP_W}" y2="${eqY}" stroke="#B3C6D6" stroke-width="0.65" stroke-dasharray="3 3" />
-      <line x1="0" y1="${s30Y}" x2="${MAP_W}" y2="${s30Y}" stroke="#C4D4E2" stroke-width="0.5" stroke-dasharray="2 3" />
       ${landSvg}
       ${wireDots}
       ${featPins}

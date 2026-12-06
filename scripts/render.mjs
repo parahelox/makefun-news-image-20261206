@@ -1,7 +1,7 @@
-// Edition 8: Deterministic 1024x1024 lossless RGB PNG broadsheet renderer.
-// 33 independently verified Sunday 6 December 2026 stories across all 6 inhabited continents & 14 fields:
-// bold 40px masthead, 6-metric KPI bar, UTC timeline, 3 hero scenes, 10 illustrated feature cards,
-// true-aspect cartographic world map, 3-column 20-story wire digest, and explicit Date Check.
+// Edition 9: Clean, ultra-legible 1024x1024 daylight editorial broadsheet.
+// 28 verified Sunday 6 December 2026 stories across all 6 inhabited continents & 13 fields:
+// 42px masthead, 6-KPI bar, UTC timeline, 3 pure-Sunday hero leads, 10 flat-illustrated features,
+// true-aspect cartographic world map, spacious 2-column 15-story wire digest, and explicit Date Check.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -51,7 +51,6 @@ function buildHtml() {
         <div class="hero-art">
           ${renderHeroScene(h.key)}
           <span class="num-pin hero-pin" style="background:${h.accent};">${h.id}</span>
-          <div class="art-ribbon" style="background:${h.accent};">${esc(h.banner)}</div>
         </div>
         <div class="hero-body">
           <div class="meta-row">
@@ -88,16 +87,19 @@ function buildHtml() {
       )
       .join("");
 
-  const col1 = WIRES.slice(0, 7);
-  const col2 = WIRES.slice(7, 14);
-  const col3 = WIRES.slice(14, 20);
-  const renderWireCol = (items) =>
-    items
-      .map(
-        (w) =>
-          `<div class="wire-item"><strong class="w-num">${w.id}</strong> <strong class="w-tag">${esc(w.tag)}</strong> — ${esc(w.text)}</div>`,
-      )
-      .join("");
+  const leftWires = WIRES.slice(0, 8)
+    .map(
+      (w) =>
+        `<div class="wire-item"><strong class="w-num">${w.id}</strong> <strong class="w-tag">${esc(w.tag)}</strong> — ${esc(w.text)}</div>`,
+    )
+    .join("");
+
+  const rightWires = WIRES.slice(8)
+    .map(
+      (w) =>
+        `<div class="wire-item"><strong class="w-num">${w.id}</strong> <strong class="w-tag">${esc(w.tag)}</strong> — ${esc(w.text)}</div>`,
+    )
+    .join("");
 
   const mapSvg = renderCartographicMapSvg(HEROES, FEATURES, WIRES);
   const excludedStr = EXCLUDED.map(esc).join(" · ");
@@ -112,7 +114,7 @@ function buildHtml() {
     width: 1024px;
     height: 1024px;
     overflow: hidden;
-    background: #F7F3EA;
+    background: #F8F4EC;
     color: #141D28;
     font-family: 'Inter', 'Liberation Sans', 'DejaVu Sans', sans-serif;
     -webkit-font-smoothing: antialiased;
@@ -128,7 +130,7 @@ function buildHtml() {
 
   /* MASTHEAD */
   .masthead {
-    background: #0D1E35;
+    background: #0E2038;
     color: #FFFFFF;
     padding: 7px 14px 6px;
     border-bottom: 3px solid #C98B2B;
@@ -143,7 +145,7 @@ function buildHtml() {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 8.5px;
+    font-size: 8.6px;
     font-weight: 800;
     letter-spacing: 1px;
     color: #EBC36F;
@@ -151,9 +153,9 @@ function buildHtml() {
   }
   .mast-title {
     font-family: 'Georgia', 'Liberation Serif', 'DejaVu Serif', serif;
-    font-size: 40px;
+    font-size: 42px;
     font-weight: 700;
-    line-height: 1.0;
+    line-height: 0.98;
     letter-spacing: -0.5px;
     color: #FFFFFF;
   }
@@ -174,7 +176,7 @@ function buildHtml() {
     font-size: 7.4px;
     font-weight: 800;
     color: #FFFFFF;
-    padding: 1.5px 5px;
+    padding: 1.5px 5.5px;
     border-radius: 2.5px;
     letter-spacing: 0.3px;
     white-space: nowrap;
@@ -230,7 +232,7 @@ function buildHtml() {
   .kpi-cell:last-child { border-right: none; }
   .kpi-num {
     font-family: 'Georgia', 'Liberation Serif', serif;
-    font-size: 17px;
+    font-size: 17.5px;
     font-weight: 700;
     color: #B82126;
     line-height: 1.04;
@@ -277,7 +279,7 @@ function buildHtml() {
   .tl-t { color: #F5CE73; font-weight: 800; }
   .tl-sep { color: #6E87A3; margin: 0 1px; }
 
-  /* HERO ROW (3 cards) */
+  /* HERO ROW (3 cards — clean pure illustration + big 15.4px headlines) */
   .hero-row {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -291,30 +293,15 @@ function buildHtml() {
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    height: 222px;
+    height: 218px;
   }
   .hero-art {
     position: relative;
-    height: 82px;
+    height: 80px;
     flex-shrink: 0;
     overflow: hidden;
-    background: #1B2D44;
   }
-  .hero-art svg { display: block; width: 100%; height: 82px; }
-  .art-ribbon {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 15px;
-    line-height: 15px;
-    text-align: center;
-    font-family: 'Barlow Condensed', 'Liberation Sans Narrow', sans-serif;
-    font-size: 8.8px;
-    font-weight: 800;
-    letter-spacing: 0.8px;
-    color: #FFFFFF;
-  }
+  .hero-art svg { display: block; width: 100%; height: 80px; }
   .num-pin {
     position: absolute;
     top: 5px;
@@ -326,7 +313,6 @@ function buildHtml() {
     align-items: center;
     justify-content: center;
     border: 1.5px solid #FFFFFF;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.35);
   }
   .hero-pin { width: 19px; height: 19px; font-size: 10px; }
   .feat-pin { width: 16px; height: 16px; font-size: 8.6px; top: 4px; left: 4px; }
@@ -364,21 +350,21 @@ function buildHtml() {
   .sm-pill { font-size: 6.2px; padding: 1px 3.6px; }
   .hero-hl {
     font-family: 'Georgia', 'Liberation Serif', serif;
-    font-size: 14.8px;
+    font-size: 15.2px;
     font-weight: 700;
-    line-height: 1.15;
+    line-height: 1.14;
     color: #0D1722;
     margin-bottom: 3.5px;
     flex-shrink: 0;
   }
   .hero-p {
-    font-size: 8.95px;
-    line-height: 1.27;
+    font-size: 9px;
+    line-height: 1.28;
     color: #263341;
     margin-bottom: 3.5px;
   }
   .hero-why {
-    font-size: 8.2px;
+    font-size: 8.3px;
     line-height: 1.22;
     color: #44302A;
     background: #FBF5EC;
@@ -409,7 +395,7 @@ function buildHtml() {
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    height: 156px;
+    height: 154px;
   }
   .feat-art {
     position: relative;
@@ -442,16 +428,16 @@ function buildHtml() {
     flex-shrink: 0;
   }
   .feat-p {
-    font-size: 8.25px;
+    font-size: 8.3px;
     line-height: 1.24;
     color: #2A3745;
     flex: 1;
   }
 
-  /* LOWER SPLIT: TRUE-ASPECT MAP + 20 WIRE STORIES IN 3 COLUMNS */
+  /* LOWER SPLIT: TRUE-ASPECT MAP + SPACIOUS 2-COL 15-STORY WIRE */
   .lower-split {
     display: grid;
-    grid-template-columns: 332px minmax(0, 1fr);
+    grid-template-columns: 344px minmax(0, 1fr);
     gap: 8px;
     flex: 1;
     min-height: 0;
@@ -513,8 +499,8 @@ function buildHtml() {
 
   .wire-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 7px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
     flex: 1;
     min-height: 0;
   }
@@ -526,9 +512,9 @@ function buildHtml() {
     min-width: 0;
   }
   .wire-item {
-    font-size: 7.85px;
-    line-height: 1.22;
-    color: #1F2C3A;
+    font-size: 8.65px;
+    line-height: 1.24;
+    color: #1A2633;
   }
   .w-num { color: #B82126; font-weight: 900; }
   .w-tag { color: #0D223D; font-weight: 800; }
@@ -568,11 +554,11 @@ function buildHtml() {
       <div class="mast-left">
         <div class="mast-kicker">
           <span>THE WORLD IN ONE DAY · SUNDAY EDITION</span>
-          <span>33 VERIFIED STORIES · ALL 6 INHABITED CONTINENTS · 14 FIELDS</span>
+          <span>28 VERIFIED STORIES · ALL 6 INHABITED CONTINENTS · 13 FIELDS</span>
         </div>
         <h1 class="mast-title">Sunday, 6 December 2026</h1>
         <div class="mast-subrow">
-          <span class="mast-deck">Hormuz &amp; Riyadh · Reko Diq · Bitcoin $41k ·</span>
+          <span class="mast-deck">Hormuz &amp; Riyadh · Gambia marbles · Wall St 23/5 ·</span>
           ${regionChips}
         </div>
       </div>
@@ -606,19 +592,18 @@ function buildHtml() {
           <div class="map-legend">
             <span><i class="dot" style="background:#B82126;"></i>1–3 Lead</span>
             <span><i class="dot" style="background:#132A46;"></i>4–13 Illustrated</span>
-            <span><i class="dot" style="background:#5D6B7A;"></i>14–33 Wire</span>
+            <span><i class="dot" style="background:#5D6B7A;"></i>14–28 Wire</span>
           </div>
         </div>
 
         <div class="wire-panel">
           <div class="panel-hdr">
-            <span class="panel-title">ALSO ON SUNDAY, 6 DECEMBER — 20 MORE VERIFIED STORIES</span>
+            <span class="panel-title">ALSO ON SUNDAY, 6 DECEMBER — 15 MORE VERIFIED STORIES</span>
             <span class="panel-sub">REPORTED / CONFIRMED</span>
           </div>
           <div class="wire-grid">
-            <div class="wire-col">${renderWireCol(col1)}</div>
-            <div class="wire-col">${renderWireCol(col2)}</div>
-            <div class="wire-col">${renderWireCol(col3)}</div>
+            <div class="wire-col">${leftWires}</div>
+            <div class="wire-col">${rightWires}</div>
           </div>
         </div>
       </section>
@@ -638,8 +623,8 @@ function buildHtml() {
 }
 
 function main() {
-  const htmlPath = path.join("/tmp", "render_ed8_20261206.html");
-  const rawPng = path.join("/tmp", "render_ed8_20261206_raw.png");
+  const htmlPath = path.join("/tmp", "render_ed9_20261206.html");
+  const rawPng = path.join("/tmp", "render_ed9_20261206_raw.png");
   fs.writeFileSync(htmlPath, buildHtml(), "utf8");
 
   execFileSync(
